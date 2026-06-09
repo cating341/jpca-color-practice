@@ -28,7 +28,8 @@
 
 /* 色卡 */
 .scheme { margin: 1.25rem 0 1.75rem; }
-.scheme-title { font-size: 1rem; margin: 0 0 .3rem; }
+.scheme-title { font-size: 1rem; font-weight: 600; margin: 0 0 .1rem; }
+.scheme-subtitle { color: #888; font-size: .8rem; margin: 0 0 .6rem; }
 .scheme-desc { color: #555; line-height: 1.6; margin: 0 0 .75rem; }
 .scheme-examples { display: flex; flex-direction: column; gap: 1rem; }
 .scheme-swatch-row { display: flex; height: 56px; border-radius: 4px; overflow: hidden; }

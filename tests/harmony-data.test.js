@@ -23,6 +23,9 @@ h.HARMONY_SECTIONS.forEach(function (sec) {
   sec.schemes.forEach(function (sc) {
     allSchemes.push(sc);
     assert.ok(sc.id && sc.title, "配色法有 id/title");
+    // 三語名稱：中文 title 必有，並提供日文 titleJp 與英文 titleEn
+    assert.ok(sc.titleJp && sc.titleJp.length > 0, sc.title + " 有日文名 titleJp");
+    assert.ok(sc.titleEn && sc.titleEn.length > 0, sc.title + " 有英文名 titleEn");
     assert.ok(sc.rule && sc.rule.type, sc.title + " 有 rule");
     assert.ok(sc.description && sc.description.length > 0, sc.title + " 有說明");
     assert.ok(sc.examples.length >= 2, sc.title + " ≥2 範例");

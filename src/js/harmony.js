@@ -175,8 +175,16 @@
       el.id = "scheme-" + sc.id;
       var h4 = document.createElement("h4");
       h4.className = "scheme-title";
-      h4.textContent = sc.title + (sc.titleEn ? "（" + sc.titleEn + "）" : "");
+      h4.textContent = sc.title;           // 主標：中文
       el.appendChild(h4);
+      // 副標：日 · 英（灰色小字），保留三語資訊
+      var sub = [sc.titleJp, sc.titleEn].filter(Boolean).join(" · ");
+      if (sub) {
+        var subEl = document.createElement("p");
+        subEl.className = "scheme-subtitle";
+        subEl.textContent = sub;
+        el.appendChild(subEl);
+      }
       var d = document.createElement("p");
       d.className = "scheme-desc";
       d.textContent = sc.description;
