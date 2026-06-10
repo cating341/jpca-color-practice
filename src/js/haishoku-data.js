@@ -112,7 +112,7 @@ var HAISHOKU_CATEGORIES = [
     description: "畫面中由某一特定色彩屬性佔據主導地位，產生強烈的整體統一感。M1 介紹基本概念，M2 會有更綜合的服裝應用。",
     layout: "equal",
     schemes: [
-      { title: "主調顏色／主調色調", titleEn: "Dominant Color / Dominant Tone",
+      { title: "主調顏色／主調色調", titleJp: "ドミナントカラー／ドミナントトーン配色", titleEn: "Dominant Color / Dominant Tone",
         description: "統一色相或統一色調，讓整體有一個明顯的「主角」。",
         rule: { type: "dominant" },
         examples: [
@@ -127,28 +127,28 @@ var HAISHOKU_CATEGORIES = [
     description: "顏色按照一定的規律作階梯式的變化。",
     layout: "equal",
     schemes: [
-      { title: "色相漸層", titleEn: "Hue Gradation",
+      { title: "色相漸層", titleJp: "色相グラデーション", titleEn: "Hue Gradation",
         description: "色相依序變化。",
         rule: { type: "hue-gradation" },
         examples: [
           { colors: ["v6", "v8", "v10", "v12"], label: "黃橙→黃→黃綠→綠" },
           { colors: ["v14", "v16", "v18", "v20"], label: "藍綠→帶綠藍→藍→藍紫" }
         ] },
-      { title: "明度漸層", titleEn: "Lightness Gradation",
+      { title: "明度漸層", titleJp: "明度グラデーション", titleEn: "Lightness Gradation",
         description: "明度由亮到暗或由暗到亮變化。",
         rule: { type: "lightness-gradation" },
         examples: [
           { colors: ["p8", "lt8", "b8", "dp8"], label: "由淺黃到深黃" },
           { colors: ["lt16", "sf16", "d16", "dk16"], label: "由淺藍到暗藍（明度遞減）" }
         ] },
-      { title: "彩度漸層", titleEn: "Saturation Gradation",
+      { title: "彩度漸層", titleJp: "彩度グラデーション", titleEn: "Saturation Gradation",
         description: "彩度由高到低或由低到高變化。注意：彩度高低不等於清濁——清濁取決於混入的是白／黑（清色）或灰（濁色），而非彩度。例如 p（淡）與 ltg（淺灰）彩度相近，p 卻是清色、ltg 是濁色。",
         rule: { type: "saturation-gradation" },
         examples: [
           { colors: ["v24", "b24", "sf24", "ltg24"], label: "鮮豔紅紫→明亮→柔→淺灰（彩度遞減）" },
           { colors: ["v18", "s18", "d18", "g18"], label: "鮮藍→強藍→鈍藍→灰藍" }
         ] },
-      { title: "色調漸層", titleEn: "Tone Gradation",
+      { title: "色調漸層", titleJp: "トーングラデーション", titleEn: "Tone Gradation",
         description: "色調圖上有規律的移動（如淡→淺→明亮→鮮豔）。",
         rule: { type: "tone-gradation" },
         examples: [

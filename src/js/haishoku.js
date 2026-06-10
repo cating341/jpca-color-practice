@@ -133,8 +133,17 @@
 
       var h4 = document.createElement("h4");
       h4.className = "scheme-title";
-      h4.textContent = scheme.title + (scheme.titleEn ? "（" + scheme.titleEn + "）" : "");
+      h4.textContent = scheme.title;        // 主標：中文
       schemeEl.appendChild(h4);
+
+      // 副標：日 · 英（灰色小字）；日文僅在與中文不同時提供，故可能只有英文
+      var sub = [scheme.titleJp, scheme.titleEn].filter(Boolean).join(" · ");
+      if (sub) {
+        var subEl = document.createElement("p");
+        subEl.className = "scheme-subtitle";
+        subEl.textContent = sub;
+        schemeEl.appendChild(subEl);
+      }
 
       if (scheme.description) {
         var schemeDesc = document.createElement("p");

@@ -44,7 +44,8 @@
 
 /* ---- 小節 ---- */
 .scheme { margin: 1.5rem 0 2rem; }
-.scheme-title { margin-bottom: 0.3rem; font-size: 1.05rem; }
+.scheme-title { margin-bottom: 0.1rem; font-size: 1.05rem; }
+.scheme-subtitle { color: #888; font-size: 0.8rem; margin: 0 0 0.5rem; }
 .scheme-desc { color: #555; font-size: 0.9rem; margin-top: 0; }
 
 /* ---- 範例 ---- */
