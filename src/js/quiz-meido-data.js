@@ -15,6 +15,7 @@ function meidoOf(toneId, hueNum) {
 }
 
 // 換算為 0–10 明度值（公布時顯示，保留 1 位小數）
+// luma/255→[0,1]，×10→[0,10]，再×10 四捨五入後÷10 得到 1 位小數
 function meidoScale10(luma) {
   return Math.round(luma / 255 * 10 * 10) / 10;
 }
@@ -26,7 +27,7 @@ var MIXED_MIN_HUE_DIFF = 4;   // 混合色相：兩兩色相環狀差 ≥4
 var MIN_MEIDO_GAP = 24;       // 答案與第二名明度差下限（0–255）
 var MAX_RESAMPLE = 200;       // 單題重抽上限（防禦）
 
-// 環狀色相差（1–24）
+// 環狀色相差（前提：a、b 皆在 1–24）
 function hueDiff(a, b) {
   var d = Math.abs(a - b);
   return Math.min(d, 24 - d);

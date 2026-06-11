@@ -8,6 +8,9 @@ const quiz = require(path.join(__dirname, "..", "src", "js", "quiz-meido-data.js
 // 同色相（hue 8）：加白越多越亮、加黑越多越暗 → p > lt > v > dk > dkg
 assert.ok(quiz.meidoOf("p", 8) > quiz.meidoOf("lt", 8), "p8 比 lt8 亮");
 assert.ok(quiz.meidoOf("lt", 8) > quiz.meidoOf("v", 8), "lt8 比 v8 亮");
+// 中段色調也檢查：b（明清）> v（純）> d（濁，加灰偏暗）
+assert.ok(quiz.meidoOf("b", 8) > quiz.meidoOf("v", 8), "b8 比 v8 亮");
+assert.ok(quiz.meidoOf("v", 8) > quiz.meidoOf("d", 8), "v8 比 d8 亮");
 assert.ok(quiz.meidoOf("v", 8) > quiz.meidoOf("dk", 8), "v8 比 dk8 亮");
 assert.ok(quiz.meidoOf("dk", 8) > quiz.meidoOf("dkg", 8), "dk8 比 dkg8 亮");
 // 不同色相：黃比藍亮（同 v 色調）
