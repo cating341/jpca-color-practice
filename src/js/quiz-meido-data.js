@@ -44,7 +44,7 @@ function generateQuestion(rng) {
   function randInt(n) { return Math.min(Math.floor(rng() * n), n - 1); } // 0..n-1
   function randHue() { return randInt(24) + 1; }                         // 1..24
   function randTone() { return ALL_TONE_IDS[randInt(ALL_TONE_IDS.length)]; }
-  function wrapHue(h) { return ((h - 1 + 24) % 24) + 1; }                // 正規化 1..24
+  function wrapHue(h) { return ((h - 1) % 24 + 24) % 24 + 1; }           // 正規化 1..24（雙模，負值亦安全）
 
   var mode = rng() < 0.5 ? "mixed" : "similar";
   var ask = rng() < 0.5 ? "highest" : "lowest";
@@ -82,7 +82,7 @@ function generateQuestion(rng) {
     }
     return idx;
   }
-  // 極值以外、與極值最接近者
+  // 次極值（極值以外，依 ask 排名第二者）
   function secondIndex(lumas, idx) {
     var second = null;
     for (var j = 0; j < lumas.length; j++) {
@@ -103,13 +103,14 @@ function generateQuestion(rng) {
     var second = secondIndex(lumas, idx);
     if (Math.abs(lumas[idx] - lumas[second]) >= MIN_MEIDO_GAP) { colors = c; answerIndex = idx; }
   }
-  // 保底一：門檻未達但有合法抽樣 → 用最後一次
+  // 保底一：門檻未達但有合法抽樣 → 用最後一次（極罕見；此時可能有並列，first-wins 與測試一致）
   if (colors === null && fallback !== null) { colors = fallback; answerIndex = fallbackIdx; }
   // 保底二：病態 rng 連合法抽樣都拿不到 → 固定 4 色，確保永不回傳 null
+  // p8/v8/dk8/dkg8 相鄰明度差皆 ≥24，最高/最低問法都有清楚答案（注意：此保底不保證符合 mode 色相條件）
   if (colors === null) {
     colors = [
-      { toneId: "p", hueNum: 8 }, { toneId: "lt", hueNum: 8 },
-      { toneId: "d", hueNum: 8 }, { toneId: "dkg", hueNum: 8 }
+      { toneId: "p", hueNum: 8 }, { toneId: "v", hueNum: 8 },
+      { toneId: "dk", hueNum: 8 }, { toneId: "dkg", hueNum: 8 }
     ];
     var ls = colors.map(function (x) { return meidoOf(x.toneId, x.hueNum); });
     answerIndex = extremeIndex(ls);

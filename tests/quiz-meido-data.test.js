@@ -101,4 +101,19 @@ assert.ok(modeCount.mixed > 0 && modeCount.similar > 0,
 assert.ok(gapOk / N >= 0.95,
   "≥95% 題目達明度差門檻（實際 " + (gapOk / N * 100).toFixed(1) + "%）");
 
+// 保底二：病態 rng（恆回傳 0）→ 仍回傳非 null、4 色相異、answerIndex 為真正極值
+// （此保底僅保證可作答，不保證符合 mode 色相條件，故不套用 assertValidQuestion）
+var qFallback = quiz.generateQuestion(function () { return 0; });
+assert.strictEqual(qFallback.colors.length, 4, "保底：4 色");
+assert.strictEqual(new Set(qFallback.colors.map(function (c) { return c.toneId + ":" + c.hueNum; })).size, 4,
+  "保底：4 色互異");
+(function () {
+  var ls = qFallback.colors.map(function (c) { return quiz.meidoOf(c.toneId, c.hueNum); });
+  var xi = 0;
+  for (var i = 1; i < 4; i++) {
+    if (qFallback.ask === "highest" ? ls[i] > ls[xi] : ls[i] < ls[xi]) xi = i;
+  }
+  assert.strictEqual(qFallback.answerIndex, xi, "保底：answerIndex 為真正極值");
+})();
+
 console.log("Task 2 tests passed");
