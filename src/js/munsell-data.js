@@ -1,0 +1,79 @@
+// Munsell 色彩體系靜態資料與解析 — 不碰 DOM
+// 瀏覽器：以 <script> 載入（需先載入 pccs-data.js）；Node：可 require（測試用）
+// 色塊顏色一律由 pccs-data.js 的 getColor／getNeutralColor 產生，本檔只存對映關係。
+
+// ---- Munsell 標記解析 ----
+// 有彩："7R5.0/14.0" → { hue:"7R", value:5.0, chroma:14.0 }
+// 無彩："N9.5"       → { hue:"N",  value:9.5, chroma:0 }
+function parseMunsell(str) {
+  if (typeof str !== "string") throw new Error("parseMunsell: not a string");
+  var neutral = str.match(/^N(\d+(?:\.\d+)?)$/);
+  if (neutral) {
+    return { hue: "N", value: parseFloat(neutral[1]), chroma: 0 };
+  }
+  // 色相 = 數字前綴 + 字母（如 7R、10RP、8GY、9PB）；接著 明度/彩度
+  var chro = str.match(/^(\d+(?:\.\d+)?)([A-Z]+)(\d+(?:\.\d+)?)\/(\d+(?:\.\d+)?)$/);
+  if (chro) {
+    return { hue: chro[1] + chro[2], value: parseFloat(chro[3]), chroma: parseFloat(chro[4]) };
+  }
+  throw new Error("parseMunsell: invalid notation " + str);
+}
+
+// ---- 10 主要色相環（各以 5 為代表，色用 PCCS vivid 近似色相） ----
+var MUNSELL_HUE_WHEEL = [
+  { code: "R",  munsell: "5R",  zh: "紅",   tone: "v", hue: 2 },
+  { code: "YR", munsell: "5YR", zh: "黃紅", tone: "v", hue: 5 },
+  { code: "Y",  munsell: "5Y",  zh: "黃",   tone: "v", hue: 8 },
+  { code: "GY", munsell: "5GY", zh: "黃綠", tone: "v", hue: 10 },
+  { code: "G",  munsell: "5G",  zh: "綠",   tone: "v", hue: 12 },
+  { code: "BG", munsell: "5BG", zh: "藍綠", tone: "v", hue: 14 },
+  { code: "B",  munsell: "5B",  zh: "藍",   tone: "v", hue: 16 },
+  { code: "PB", munsell: "5PB", zh: "藍紫", tone: "v", hue: 19 },
+  { code: "P",  munsell: "5P",  zh: "紫",   tone: "v", hue: 22 },
+  { code: "RP", munsell: "5RP", zh: "紅紫", tone: "v", hue: 24 }
+];
+
+// ---- PCCS ↔ Munsell 對照表（來源：ref/IMG_1378 色相、ref/IMG_1379 明度） ----
+// group: "hue"（IMG_1378）｜"value"（IMG_1379）
+// lean:  "yellow"（黃み寄り）｜"blue"（青み寄り）｜null
+// tone/hue: 對映 pccs-data 的有彩色；無彩色 tone=null、改用 neutralValue
+var MUNSELL_REF = [
+  // ── IMG_1378：色相對照（黃み寄り／青み寄り） ──
+  { group: "hue", category: "赤", lean: "yellow", pccs: "v3",  tone: "v",  hue: 3,  munsell: "7R5.0/14.0",   pccsTriple: "3:yR-5.0-9s" },
+  { group: "hue", category: "赤", lean: "blue",   pccs: "v1",  tone: "v",  hue: 1,  munsell: "10RP4.0/13.5", pccsTriple: "1:pR-4.0-9s" },
+  { group: "hue", category: "黃", lean: "yellow", pccs: "v8",  tone: "v",  hue: 8,  munsell: "5Y8.0/13.0",   pccsTriple: "8:Y-8.0-9s" },
+  { group: "hue", category: "黃", lean: "blue",   pccs: "v9",  tone: "v",  hue: 9,  munsell: "8Y7.5/12.0",   pccsTriple: "9:gY-7.5-9s" },
+  { group: "hue", category: "綠", lean: "yellow", pccs: "v11", tone: "v",  hue: 11, munsell: "8GY6.0/11.5",  pccsTriple: "11:yG-6.0-9s" },
+  { group: "hue", category: "綠", lean: "blue",   pccs: "v14", tone: "v",  hue: 14, munsell: "5BG4.5/10.0",  pccsTriple: "14:BG-4.5-9s" },
+  { group: "hue", category: "青", lean: "yellow", pccs: "v16", tone: "v",  hue: 16, munsell: "5B4.0/10.0",   pccsTriple: "16:gB-4.0-9s" },
+  { group: "hue", category: "青", lean: "blue",   pccs: "v19", tone: "v",  hue: 19, munsell: "6PB3.5/11.5",  pccsTriple: "19:pB-3.5-9s" },
+  { group: "hue", category: "粉", lean: "yellow", pccs: "b2",  tone: "b",  hue: 2,  munsell: "4R6.0/12.0",   pccsTriple: "2:R-6.0-8s" },
+  { group: "hue", category: "粉", lean: "blue",   pccs: "b24", tone: "b",  hue: 24, munsell: "6RP5.5/10.5",  pccsTriple: "24:RP-5.5-8s" },
+  { group: "hue", category: "茶", lean: "yellow", pccs: "dk6", tone: "dk", hue: 6,  munsell: "8YR3.5/6.0",   pccsTriple: "6:yO-3.5-5s" },
+  { group: "hue", category: "茶", lean: "blue",   pccs: "dk2", tone: "dk", hue: 2,  munsell: "4R2.5/6.0",    pccsTriple: "2:R-2.5-5s" },
+
+  // ── IMG_1379：明度對照（有彩 Y 系／PB 系） ──
+  { group: "value", category: "明度有彩", lean: null, pccs: "p8+",   tone: "p",   hue: 8,  munsell: "5Y9.0/3.0",  pccsTriple: "8:Y-9.0-3s" },
+  { group: "value", category: "明度有彩", lean: null, pccs: "lt20+",  tone: "lt",  hue: 20, munsell: "9PB6.0/7.0", pccsTriple: "20:V-6.0-6s" },
+  { group: "value", category: "明度有彩", lean: null, pccs: "ltg8",   tone: "ltg", hue: 8,  munsell: "5Y7.5/2.0",  pccsTriple: "8:Y-7.5-2s" },
+  { group: "value", category: "明度有彩", lean: null, pccs: "sf20",   tone: "sf",  hue: 20, munsell: "9PB5.0/5.5", pccsTriple: "20:V-5.0-5s" },
+  { group: "value", category: "明度有彩", lean: null, pccs: "g8",     tone: "g",   hue: 8,  munsell: "5Y4.5/2.0",  pccsTriple: "8:Y-4.5-2s" },
+  { group: "value", category: "明度有彩", lean: null, pccs: "d20",    tone: "d",   hue: 20, munsell: "9PB3.5/5.5", pccsTriple: "20:V-3.5-5s" },
+  { group: "value", category: "明度有彩", lean: null, pccs: "dkg8",   tone: "dkg", hue: 8,  munsell: "5Y2.5/1.5",  pccsTriple: "8:Y-2.5-2s" },
+  { group: "value", category: "明度有彩", lean: null, pccs: "dk20",   tone: "dk",  hue: 20, munsell: "9PB2.0/5.0", pccsTriple: "20:V-2.0-5s" },
+
+  // ── IMG_1379：無彩色 ──
+  { group: "value", category: "無彩色", lean: null, pccs: "W",      tone: null, hue: null, neutralValue: 9.5, munsell: "N9.5", pccsTriple: "n-9.5" },
+  { group: "value", category: "無彩色", lean: null, pccs: "Gy-7.0", tone: null, hue: null, neutralValue: 7.0, munsell: "N7.0", pccsTriple: "n-7.0" },
+  { group: "value", category: "無彩色", lean: null, pccs: "Gy-5.5", tone: null, hue: null, neutralValue: 5.5, munsell: "N5.5", pccsTriple: "n-5.5" },
+  { group: "value", category: "無彩色", lean: null, pccs: "Bk",     tone: null, hue: null, neutralValue: 1.5, munsell: "N1.5", pccsTriple: "n-1.5" }
+];
+
+// ---- Node 匯出（測試用；瀏覽器中此區塊不執行） ----
+if (typeof module !== "undefined" && module.exports) {
+  module.exports = {
+    parseMunsell: parseMunsell,
+    MUNSELL_HUE_WHEEL: MUNSELL_HUE_WHEEL,
+    MUNSELL_REF: MUNSELL_REF
+  };
+}
