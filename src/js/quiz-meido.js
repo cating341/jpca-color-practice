@@ -30,6 +30,10 @@
     return ask === "highest" ? "明度最高（最亮）" : "明度最低（最暗）";
   }
 
+  function modeText(mode) {
+    return mode === "mixed" ? "混合色相" : "類似色系";
+  }
+
   // ---- 出新題 ----
 
   function newQuestion() {
@@ -102,7 +106,8 @@
     var ansMeido = meidoScale10(meidoOf(ans.toneId, ans.hueNum));
     explanationEl.innerHTML =
       "<b>" + (correct ? "答對了！" : "答錯了。") + "</b>" +
-      "<b>" + askText(q.ask) + "</b>的是 <b>" + ans.toneId + ans.hueNum + "</b>（明度 " + ansMeido + "）。";
+      "<b>" + askText(q.ask) + "</b>的是 <b>" + ans.toneId + ans.hueNum + "</b>（明度 " + ansMeido + "）。" +
+      '<span class="meido-mode">題型：' + modeText(q.mode) + "</span>";
     explanationEl.classList.remove("hidden");
 
     submitBtn.textContent = "下一題";

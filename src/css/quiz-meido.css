@@ -61,6 +61,7 @@
   padding: 0.75rem 1rem;
   font-size: 0.95rem;
 }
+.quiz-explanation .meido-mode { display: block; margin-top: 0.3rem; color: #555; font-size: 0.85rem; }
 
 .quiz-button {
   display: block;
