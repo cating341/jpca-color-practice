@@ -1,0 +1,58 @@
+/* Munsell 參考頁樣式 */
+
+/* ---- 版面（沿用 PCCS header pattern） ---- */
+.munsell-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+.back-link { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+.back-link:hover { text-decoration: underline; }
+
+.munsell-main { max-width: 768px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+.munsell-section { margin-bottom: 3rem; }
+.munsell-section h2 { border-bottom: 2px solid var(--accent); padding-bottom: 0.4rem; }
+.section-desc { color: #555; font-size: 0.9rem; }
+
+/* ---- 區塊 1：表示法 ---- */
+.notation-card { border: 1px solid #e5e5e5; border-radius: 8px; padding: 1.25rem; }
+.notation-example { font-size: 2rem; font-weight: bold; text-align: center; margin-bottom: 1rem; letter-spacing: 0.05em; }
+.notation-example .seg { padding: 0.1em 0.2em; border-radius: 4px; }
+.notation-example .seg-h { background: #fde2e2; color: #c0392b; }
+.notation-example .seg-v { background: #e2ecfd; color: #2563eb; }
+.notation-example .seg-c { background: #e6f5e6; color: #16a34a; }
+.notation-example .seg-slash { color: #999; margin: 0 0.1em; }
+.notation-legend { list-style: none; padding: 0; margin: 0; }
+.notation-legend li { margin-bottom: 0.5rem; font-size: 0.92rem; }
+.notation-legend .dot { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 50%; margin-right: 0.4em; vertical-align: middle; }
+.notation-legend .dot-h { background: #c0392b; }
+.notation-legend .dot-v { background: #2563eb; }
+.notation-legend .dot-c { background: #16a34a; }
+.notation-neutral { font-size: 0.92rem; color: #444; margin-top: 0.75rem; }
+
+/* ---- 區塊 2：色相環 ---- */
+.wheel-wrap { display: flex; justify-content: center; }
+#munsell-wheel { width: 340px; height: 340px; max-width: 100%; }
+.wheel-dot-label { font-size: 13px; font-weight: bold; fill: #fff; text-anchor: middle; dominant-baseline: central; }
+.wheel-munsell-label { font-size: 11px; fill: #333; text-anchor: middle; dominant-baseline: central; }
+
+/* ---- 區塊 3：記憶方法 ---- */
+.memory-list li { margin-bottom: 0.6rem; font-size: 0.95rem; }
+
+/* ---- 區塊 4：對照表 ---- */
+.ref-subtitle { margin: 1.5rem 0 0.5rem; font-size: 1rem; color: #333; }
+.ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+.ref-item { display: flex; align-items: center; gap: 0.75rem; border: 1px solid #eee; border-radius: 8px; padding: 0.5rem 0.75rem; }
+.ref-swatch { width: 56px; height: 40px; border-radius: 4px; flex-shrink: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+.ref-text { font-size: 0.85rem; line-height: 1.4; }
+.ref-text .ref-pccs { font-weight: bold; }
+.ref-text .ref-lean { color: #888; font-size: 0.78rem; margin-left: 0.3em; }
+.ref-text .ref-munsell { display: block; color: #2563eb; }
+.ref-text .ref-triple { display: block; color: #888; font-size: 0.78rem; }
+
+@media (max-width: 600px) {
+  .ref-grid { grid-template-columns: 1fr; }
+}

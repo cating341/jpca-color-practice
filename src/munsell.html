@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Munsell 色彩體系 | JPCA Practice</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/munsell.css" />
+</head>
+<body>
+  <header class="munsell-header">
+    <h1>Munsell 色彩體系</h1>
+    <a href="./index.html" class="back-link">← 回到首頁</a>
+  </header>
+
+  <main class="munsell-main">
+    <!-- 區塊 1：表示法說明 -->
+    <section class="munsell-section">
+      <h2>Munsell 表示方法</h2>
+      <p class="section-desc">Munsell（マンセル）以「色相 明度／彩度」三屬性描述顏色，寫作 <b>H V/C</b>。</p>
+      <div class="notation-card">
+        <div class="notation-example">
+          <span class="seg seg-h">5R</span>
+          <span class="seg seg-v">4.0</span>
+          <span class="seg-slash">/</span>
+          <span class="seg seg-c">14.0</span>
+        </div>
+        <ul class="notation-legend">
+          <li><span class="dot dot-h"></span><b>H 色相（Hue）</b>：10 色族 R YR Y GY G BG B PB P RP，每族再分 1–10（5 為代表），共 100 色相。</li>
+          <li><span class="dot dot-v"></span><b>V 明度（Value）</b>：0（黑）→ 10（白），數字越大越亮。</li>
+          <li><span class="dot dot-c"></span><b>C 彩度（Chroma）</b>：0（無彩）往外，數字越大越鮮豔，無理論上限。</li>
+        </ul>
+        <p class="notation-neutral">無彩色（灰階）不寫色相與彩度，記作 <b>N 明度</b>，例如 <b>N5.0</b>。</p>
+      </div>
+    </section>
+
+    <!-- 區塊 2：10 主要色相環 -->
+    <section class="munsell-section">
+      <h2>Munsell 色相環（10 主要色相）</h2>
+      <p class="section-desc">5 主色相（R Y G B P）與 5 中間色相（YR GY BG PB RP）交替排列；圖中各色以該色族的代表色（5 號位）顯示。</p>
+      <div class="wheel-wrap">
+        <svg id="munsell-wheel" viewBox="-170 -170 340 340" aria-label="Munsell 10 主要色相環"></svg>
+      </div>
+    </section>
+
+    <!-- 區塊 3：記憶方法 -->
+    <section class="munsell-section">
+      <h2>記憶方法</h2>
+      <ul class="memory-list">
+        <li><b>5 主＋5 中間</b>：主色相 R Y G B P（紅黃綠藍紫）為基底；中間色相取兩主色字首相接，依「前者偏向後者」命名 —— YR 在 Y 與 R 之間、GY 在 G 與 Y 之間，依此類推。</li>
+        <li><b>H V/C 的順序</b>：斜線「/」前是<b>明度</b>、斜線後是<b>彩度</b>（Value 在前、Chroma 在後）。記成「先決定多亮，再決定多鮮」。</li>
+        <li><b>無彩色用 N</b>：N = Neutral，只標明度（N9.5 接近白、N1.5 接近黑）。</li>
+        <li><b>對應 PCCS 的直覺</b>：色相環順時針同向遞進；明度同樣是「數字大＝亮」，與 PCCS 明清色（加白）方向一致。</li>
+      </ul>
+    </section>
+
+    <!-- 區塊 4：PCCS ↔ Munsell 色卡對照表 -->
+    <section class="munsell-section">
+      <h2>PCCS ↔ Munsell 色卡對照</h2>
+      <p class="section-desc">對照 PCCS 新配色卡與 Munsell 表色系（括號內為 PCCS 三屬性表記）。色塊取自本 app 的 PCCS 顯示色。</p>
+
+      <h3 class="ref-subtitle">色相（黃み寄り／青み寄り）</h3>
+      <div id="ref-hue" class="ref-grid"></div>
+
+      <h3 class="ref-subtitle">明度（有彩色）</h3>
+      <div id="ref-value" class="ref-grid"></div>
+
+      <h3 class="ref-subtitle">無彩色</h3>
+      <div id="ref-neutral" class="ref-grid"></div>
+    </section>
+  </main>
+
+  <script src="./js/pccs-data.js"></script>
+  <script src="./js/munsell-data.js"></script>
+  <script src="./js/munsell.js"></script>
+</body>
+</html>
