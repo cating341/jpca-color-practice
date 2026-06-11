@@ -44,5 +44,14 @@ var qc = quiz.generateQuestion(function () { return 0; });
 assert.strictEqual(qc.items.length, 4, "常數 rng 仍 4 選項");
 assert.ok(qc.answerIndex >= 0 && qc.answerIndex <= 3, "常數 rng answerIndex 合法");
 assert.strictEqual(new Set(qc.items.map(function (it) { return it.pccs; })).size, 4, "常數 rng 4 選項相異");
+// 保底四元組的顏色須兩兩達色差門檻（鎖定不變量：MUNSELL_REF 若被重排，此測試會提醒）
+for (var a = 0; a < qc.items.length; a++) {
+  for (var b = a + 1; b < qc.items.length; b++) {
+    assert.ok(
+      quiz.colorDist(quiz.colorOf(qc.items[a]), quiz.colorOf(qc.items[b])) >= quiz.MIN_COLOR_DIST,
+      "保底四元組兩兩色差達門檻"
+    );
+  }
+}
 
 console.log("quiz-munsell-data tests passed");
