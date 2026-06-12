@@ -78,7 +78,8 @@ assert.deepStrictEqual(
   "同 seed 產生同一題"
 );
 
-// 病態 rng（常數）仍回傳合法題目
+// 病態 rng（常數）仍回傳合法題目 — 0 走 type A、0.6 走 type B，兩條路徑都驗
 checkQ(quiz.generateQuestion("all", function () { return 0; }));
+checkQ(quiz.generateQuestion("all", function () { return 0.6; }));
 
 console.log("quiz-haishoku-data tests passed");

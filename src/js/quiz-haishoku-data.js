@@ -100,6 +100,7 @@ function generateQuestion(range, rng) {
         var key = ex.colors.join(",");
         if (!used[key]) { chosen = ex; used[key] = true; break; }
       }
+      // 保底：此 scheme 所有 example 配色都已被用過（極罕見——需同級配色高度重疊）→ 取首個，可能視覺重複
       if (!chosen) { chosen = d.examples[0]; used[d.examples[0].colors.join(",")] = true; }
       options.push(chosen);
     });
