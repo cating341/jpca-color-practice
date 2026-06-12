@@ -1,0 +1,68 @@
+/* 配色・色彩調和論測驗頁面樣式 */
+
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+.back-link { color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+.back-link:hover { text-decoration: underline; }
+
+.quiz-main { max-width: 768px; margin: 0 auto; padding: 0 1.5rem 3rem; }
+.quiz-intro { color: #555; font-size: 0.9rem; }
+.quiz-question { font-size: 1.05rem; }
+.quiz-streak { color: #555; font-size: 0.9rem; }
+.quiz-streak b { color: var(--accent); font-size: 1.1rem; }
+
+/* ---- 範圍切換 ---- */
+.range-switch { display: inline-flex; border: 1px solid #d5d5d5; border-radius: 8px; overflow: hidden; margin: 0.5rem 0 1rem; }
+.range-btn { padding: 0.4rem 1rem; font-size: 0.9rem; border: none; background: #fff; color: #555; cursor: pointer; }
+.range-btn + .range-btn { border-left: 1px solid #d5d5d5; }
+.range-btn.active { background: var(--accent); color: #fff; }
+
+/* ---- 程度標籤 ---- */
+.level-tag { display: inline-block; font-size: 0.75rem; font-weight: bold; color: #fff; border-radius: 4px; padding: 0.05em 0.5em; margin-right: 0.4em; vertical-align: middle; }
+.level-tag.m1 { background: #2563eb; }
+.level-tag.m2 { background: #7c3aed; }
+
+/* ---- 題幹提示（配色色塊列 或 名稱） ---- */
+.quiz-prompt { margin: 1rem 0; }
+.prompt-name { display: inline-block; font-size: 1.4rem; font-weight: bold; padding: 0.4rem 1rem; border: 2px solid var(--accent); border-radius: 8px; color: var(--accent); }
+
+/* 配色色塊列（等寬並排） */
+.scheme-swatches { display: flex; height: 64px; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.15); }
+.scheme-swatches.prompt-swatches { max-width: 360px; }
+.scheme-swatch { flex: 1; }
+
+/* ---- 選項（垂直列表） ---- */
+.quiz-choices { display: flex; flex-direction: column; gap: 0.75rem; margin: 1.5rem 0; }
+.choice { cursor: pointer; border: 3px solid transparent; border-radius: 10px; padding: 0.4rem; transition: border-color 0.15s; }
+.choice:hover { border-color: #c9d6f5; }
+.choice.selected { border-color: var(--accent); }
+.choice.answered { cursor: default; }
+.choice.answered:hover { border-color: transparent; }
+.choice.answered.selected { border-color: var(--accent); }
+
+/* type A：名稱選項 */
+.choice-name { font-size: 1rem; padding: 0.5rem 0.75rem; }
+.choice .mark { font-weight: bold; margin-right: 0.4em; }
+.choice .mark.correct { color: #16a34a; }
+.choice .mark.wrong { color: #dc2626; }
+
+/* ---- 解說與按鈕 ---- */
+.quiz-explanation { background: #f5f7ff; border-left: 4px solid var(--accent); padding: 0.75rem 1rem; font-size: 0.95rem; }
+.quiz-explanation .exp-detail { display: block; margin-top: 0.3rem; color: #555; font-size: 0.85rem; }
+
+.quiz-button {
+  display: block; margin: 1.5rem auto 0;
+  padding: 0.6rem 2.5rem; font-size: 1rem;
+  color: #fff; background: var(--accent);
+  border: none; border-radius: 8px; cursor: pointer;
+}
+.quiz-button:hover:not(:disabled) { filter: brightness(1.1); }
+.quiz-button:disabled { background: #c5c5c5; cursor: not-allowed; }
+
+.hidden { display: none; }

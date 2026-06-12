@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>配色・色彩調和論測驗 | JPCA Practice</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/quiz-haishoku.css" />
+</head>
+<body>
+  <header class="quiz-header">
+    <h1>配色・色彩調和論測驗</h1>
+    <a href="./index.html" class="back-link">← 回到首頁</a>
+  </header>
+
+  <main class="quiz-main">
+    <section class="quiz-section">
+      <p class="quiz-intro">涵蓋 M1 配色基礎與 M2 色彩調和論；每題標註程度。</p>
+
+      <div class="range-switch" id="range-switch">
+        <button type="button" class="range-btn active" data-range="all">全部</button>
+        <button type="button" class="range-btn" data-range="M1">只 M1</button>
+        <button type="button" class="range-btn" data-range="M2">只 M2</button>
+      </div>
+
+      <p class="quiz-question">
+        <span id="level-tag" class="level-tag"></span>
+        <span id="quiz-question-text"></span>
+      </p>
+      <div id="quiz-prompt" class="quiz-prompt"></div>
+      <p class="quiz-streak">連續答對：<b id="streak-count">0</b></p>
+
+      <div id="choices" class="quiz-choices"></div>
+
+      <p id="quiz-explanation" class="quiz-explanation hidden"></p>
+
+      <button id="quiz-submit" class="quiz-button" disabled>送出答案</button>
+    </section>
+  </main>
+
+  <script src="./js/pccs-data.js"></script>
+  <script src="./js/haishoku-data.js"></script>
+  <script src="./js/harmony-data.js"></script>
+  <script src="./js/quiz-haishoku-data.js"></script>
+  <script src="./js/quiz-haishoku.js"></script>
+</body>
+</html>
