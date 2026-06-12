@@ -34,6 +34,10 @@ assert.deepStrictEqual(
 );
 m.MUNSELL_HUE_WHEEL.forEach(function (h) {
   assert.ok(typeof pccs.getColor(h.tone, h.hue) === "string", h.code + " 可取色");
+  // 純色 vivid Munsell 可解析，最大彩度（斜線後）為正且在合理上限內
+  var v = m.parseMunsell(h.vivid);
+  assert.ok(v.chroma > 0 && v.chroma <= 20, h.code + " 純色最大彩度合理：" + v.chroma);
+  assert.ok(v.value >= 0 && v.value <= 10, h.code + " 純色明度在 0–10");
 });
 
 // ---- MUNSELL_REF 對照表 ----

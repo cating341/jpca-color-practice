@@ -51,6 +51,30 @@
     });
   }
 
+  // ---- 區塊 2 附表：各主要色相純色（vivid）的最大彩度 ----
+  function renderMaxChroma() {
+    var box = document.getElementById("max-chroma-table");
+    MUNSELL_HUE_WHEEL.forEach(function (h) {
+      var chroma = parseMunsell(h.vivid).chroma;
+      var cell = document.createElement("div");
+      cell.className = "chroma-max-cell";
+
+      var sw = document.createElement("span");
+      sw.className = "chroma-max-swatch";
+      sw.style.backgroundColor = getColor(h.tone, h.hue);
+      cell.appendChild(sw);
+
+      var txt = document.createElement("span");
+      txt.className = "chroma-max-text";
+      txt.innerHTML =
+        '<b>' + h.code + "</b>（" + h.zh + "）" +
+        '<span class="chroma-max-vivid">' + h.vivid + "</span>" +
+        '<span class="chroma-max-c">最大彩度 ' + chroma + "</span>";
+      cell.appendChild(txt);
+      box.appendChild(cell);
+    });
+  }
+
   // ---- 區塊 4：對照表（版型依 ref/IMG_1378~1380 原照片） ----
   function colorOfEntry(e) {
     return e.tone === null ? getNeutralColor(e.neutralValue) : getColor(e.tone, e.hue);
@@ -144,6 +168,7 @@
   }
 
   renderWheel();
+  renderMaxChroma();
   renderHueTable();
   renderValueTable();
   renderNeutral();

@@ -20,17 +20,20 @@ function parseMunsell(str) {
 }
 
 // ---- 10 主要色相環（各以 5 為代表，色用 PCCS vivid 近似色相） ----
+// vivid：該色相純色（vivid）的 Munsell 記號 → 斜線後即該色相可達的最大彩度
+//        值取自 PCCS 純色對應 Munsell（與 ref/IMG_1378~1380 的 vivid 9s 項目一致；
+//        ref 未列的 YR/G/RP 取自 tee-room.info PCCS ビビッドトーン一覧）
 var MUNSELL_HUE_WHEEL = [
-  { code: "R",  munsell: "5R",  zh: "紅",   tone: "v", hue: 2 },
-  { code: "YR", munsell: "5YR", zh: "黃紅", tone: "v", hue: 5 },
-  { code: "Y",  munsell: "5Y",  zh: "黃",   tone: "v", hue: 8 },
-  { code: "GY", munsell: "5GY", zh: "黃綠", tone: "v", hue: 10 },
-  { code: "G",  munsell: "5G",  zh: "綠",   tone: "v", hue: 12 },
-  { code: "BG", munsell: "5BG", zh: "藍綠", tone: "v", hue: 14 },
-  { code: "B",  munsell: "5B",  zh: "藍",   tone: "v", hue: 16 },
-  { code: "PB", munsell: "5PB", zh: "藍紫", tone: "v", hue: 19 },
-  { code: "P",  munsell: "5P",  zh: "紫",   tone: "v", hue: 22 },
-  { code: "RP", munsell: "5RP", zh: "紅紫", tone: "v", hue: 24 }
+  { code: "R",  munsell: "5R",  zh: "紅",   tone: "v", hue: 2,  vivid: "4R4.5/14" },
+  { code: "YR", munsell: "5YR", zh: "黃紅", tone: "v", hue: 5,  vivid: "4YR6/13.5" },
+  { code: "Y",  munsell: "5Y",  zh: "黃",   tone: "v", hue: 8,  vivid: "5Y8/13" },
+  { code: "GY", munsell: "5GY", zh: "黃綠", tone: "v", hue: 10, vivid: "3GY7/12" },
+  { code: "G",  munsell: "5G",  zh: "綠",   tone: "v", hue: 12, vivid: "3G5.5/11" },
+  { code: "BG", munsell: "5BG", zh: "藍綠", tone: "v", hue: 14, vivid: "5BG4.5/10" },
+  { code: "B",  munsell: "5B",  zh: "藍",   tone: "v", hue: 16, vivid: "5B4/10" },
+  { code: "PB", munsell: "5PB", zh: "藍紫", tone: "v", hue: 19, vivid: "6PB3.5/11.5" },
+  { code: "P",  munsell: "5P",  zh: "紫",   tone: "v", hue: 22, vivid: "7P3.5/11.5" },
+  { code: "RP", munsell: "5RP", zh: "紅紫", tone: "v", hue: 24, vivid: "6RP4/12.5" }
 ];
 
 // ---- PCCS ↔ Munsell 對照表（來源：ref/IMG_1378 色相、ref/IMG_1379 明度） ----

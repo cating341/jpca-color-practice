@@ -39,6 +39,14 @@
 .wheel-dot-label { font-size: 13px; font-weight: bold; fill: #fff; text-anchor: middle; dominant-baseline: central; }
 .wheel-munsell-label { font-size: 11px; fill: #333; text-anchor: middle; dominant-baseline: central; }
 
+/* 各主要色相最大彩度附表 */
+.chroma-max-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+.chroma-max-cell { display: flex; align-items: center; gap: 0.6rem; border: 1px solid #eee; border-radius: 8px; padding: 0.4rem 0.6rem; }
+.chroma-max-swatch { width: 28px; height: 28px; border-radius: 4px; flex-shrink: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
+.chroma-max-text { font-size: 0.82rem; line-height: 1.35; }
+.chroma-max-text .chroma-max-vivid { display: block; color: #2563eb; }
+.chroma-max-text .chroma-max-c { display: block; color: #16a34a; font-size: 0.78rem; }
+
 /* ---- 區塊 3：記憶方法 ---- */
 .memory-list li { margin-bottom: 0.6rem; font-size: 0.95rem; }
 
@@ -75,5 +83,5 @@
 .ref-chroma-head { font-weight: bold; font-size: 0.88rem; color: #333; }
 
 @media (max-width: 600px) {
-  .ref-grid, .ref-chroma-blocks { grid-template-columns: 1fr; }
+  .ref-grid, .ref-chroma-blocks, .chroma-max-grid { grid-template-columns: 1fr; }
 }
