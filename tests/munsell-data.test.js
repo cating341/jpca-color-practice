@@ -37,11 +37,13 @@ m.MUNSELL_HUE_WHEEL.forEach(function (h) {
 });
 
 // ---- MUNSELL_REF 對照表 ----
-assert.strictEqual(m.MUNSELL_REF.length, 24, "對照表 24 筆");
+assert.strictEqual(m.MUNSELL_REF.length, 36, "對照表 36 筆");
 var hueGroup = m.MUNSELL_REF.filter(function (e) { return e.group === "hue"; });
 var valGroup = m.MUNSELL_REF.filter(function (e) { return e.group === "value"; });
+var chromaGroup = m.MUNSELL_REF.filter(function (e) { return e.group === "chroma"; });
 assert.strictEqual(hueGroup.length, 12, "色相群 12 筆");
 assert.strictEqual(valGroup.length, 12, "明度群 12 筆");
+assert.strictEqual(chromaGroup.length, 12, "彩度群 12 筆");
 var neutrals = m.MUNSELL_REF.filter(function (e) { return e.tone === null; });
 assert.strictEqual(neutrals.length, 4, "無彩 4 筆");
 

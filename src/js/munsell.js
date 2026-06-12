@@ -94,4 +94,5 @@
   renderRefSection("ref-hue", function (e) { return e.group === "hue"; });
   renderRefSection("ref-value", function (e) { return e.group === "value" && e.tone !== null; });
   renderRefSection("ref-neutral", function (e) { return e.group === "value" && e.tone === null; });
+  renderRefSection("ref-chroma", function (e) { return e.group === "chroma"; });
 })();

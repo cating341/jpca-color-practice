@@ -66,7 +66,21 @@ var MUNSELL_REF = [
   { group: "value", category: "無彩色", lean: null, pccs: "W",      tone: null, hue: null, neutralValue: 9.5, munsell: "N9.5", pccsTriple: "n-9.5" },
   { group: "value", category: "無彩色", lean: null, pccs: "Gy-7.0", tone: null, hue: null, neutralValue: 7.0, munsell: "N7.0", pccsTriple: "n-7.0" },
   { group: "value", category: "無彩色", lean: null, pccs: "Gy-5.5", tone: null, hue: null, neutralValue: 5.5, munsell: "N5.5", pccsTriple: "n-5.5" },
-  { group: "value", category: "無彩色", lean: null, pccs: "Bk",     tone: null, hue: null, neutralValue: 1.5, munsell: "N1.5", pccsTriple: "n-1.5" }
+  { group: "value", category: "無彩色", lean: null, pccs: "Bk",     tone: null, hue: null, neutralValue: 1.5, munsell: "N1.5", pccsTriple: "n-1.5" },
+
+  // ── IMG_1380：彩度對照（同色相，彩度由高到低） ──
+  { group: "chroma", category: "赤",   lean: null, pccs: "v2",    tone: "v",   hue: 2,  munsell: "4R4.5/14.0",  pccsTriple: "2:R-4.5-9s" },
+  { group: "chroma", category: "赤",   lean: null, pccs: "d2",    tone: "d",   hue: 2,  munsell: "4R4.5/6.5",   pccsTriple: "2:R-4.5-5s" },
+  { group: "chroma", category: "赤",   lean: null, pccs: "p2+",   tone: "p",   hue: 2,  munsell: "4R8.0/3.5",   pccsTriple: "2:R-8.0-3s" },
+  { group: "chroma", category: "黃綠", lean: null, pccs: "v10",   tone: "v",   hue: 10, munsell: "3GY7.0/12.0", pccsTriple: "10:YG-7.0-9s" },
+  { group: "chroma", category: "黃綠", lean: null, pccs: "sf10",  tone: "sf",  hue: 10, munsell: "3GY7.0/5.5",  pccsTriple: "10:YG-7.0-5s" },
+  { group: "chroma", category: "黃綠", lean: null, pccs: "ltg10", tone: "ltg", hue: 10, munsell: "3GY7.5/2.0",  pccsTriple: "10:YG-7.5-2s" },
+  { group: "chroma", category: "青",   lean: null, pccs: "v16",   tone: "v",   hue: 16, munsell: "5B4.0/10.0",  pccsTriple: "16:gB-4.0-9s" },
+  { group: "chroma", category: "青",   lean: null, pccs: "d16",   tone: "d",   hue: 16, munsell: "5B4.0/5.0",   pccsTriple: "16:gB-4.0-5s" },
+  { group: "chroma", category: "青",   lean: null, pccs: "g16",   tone: "g",   hue: 16, munsell: "5B4.0/2.0",   pccsTriple: "16:gB-4.0-2s" },
+  { group: "chroma", category: "紫",   lean: null, pccs: "v22",   tone: "v",   hue: 22, munsell: "7P3.5/11.5",  pccsTriple: "22:P-3.5-9s" },
+  { group: "chroma", category: "紫",   lean: null, pccs: "d22",   tone: "d",   hue: 22, munsell: "7P3.5/5.5",   pccsTriple: "22:P-3.5-5s" },
+  { group: "chroma", category: "紫",   lean: null, pccs: "dkg22", tone: "dkg", hue: 22, munsell: "7P1.5/1.5",   pccsTriple: "22:P-1.5-2s" }
 ];
 
 // ---- Node 匯出（測試用；瀏覽器中此區塊不執行） ----
