@@ -22,16 +22,15 @@ for (var s = 1; s <= 50; s++) {
   // 4 個選項相異（以 pccs 記號判定）
   var marks = q.items.map(function (it) { return it.pccs; });
   assert.strictEqual(new Set(marks).size, 4, "4 選項相異（seed " + s + "）");
-  // 干擾項與正解色差達門檻
-  var ans = q.items[q.answerIndex];
-  var ansColor = quiz.colorOf(ans);
-  q.items.forEach(function (it, i) {
-    if (i === q.answerIndex) return;
-    assert.ok(
-      quiz.colorDist(ansColor, quiz.colorOf(it)) >= quiz.MIN_COLOR_DIST,
-      "干擾項色差達門檻（seed " + s + "）"
-    );
-  });
+  // 4 個選項兩兩色差達門檻（含正解；保證每題都可視覺辨別、無重複色卡）
+  for (var x = 0; x < q.items.length; x++) {
+    for (var y = x + 1; y < q.items.length; y++) {
+      assert.ok(
+        quiz.colorDist(quiz.colorOf(q.items[x]), quiz.colorOf(q.items[y])) >= quiz.MIN_COLOR_DIST,
+        "選項兩兩色差達門檻（seed " + s + "）"
+      );
+    }
+  }
 }
 
 // ---- 種子化可重現 ----

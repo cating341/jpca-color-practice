@@ -49,7 +49,13 @@ function generateQuestion(rng) {
       var di = randInt(pool.length);
       if (seen[di]) continue;
       var cand = pool[di];
-      if (colorDist(ansColor, colorOf(cand)) < MIN_COLOR_DIST) continue;
+      var candColor = colorOf(cand);
+      // 與正解、以及已選干擾項皆須達色差門檻 → 4 選項兩兩可辨（含排除重複色卡，如同時收錄於色相與彩度的 v16）
+      if (colorDist(ansColor, candColor) < MIN_COLOR_DIST) continue;
+      var tooClose = distractors.some(function (d) {
+        return colorDist(candColor, colorOf(d)) < MIN_COLOR_DIST;
+      });
+      if (tooClose) continue;
       seen[di] = true;
       distractors.push(cand);
     }
