@@ -51,17 +51,12 @@
     });
   }
 
-  // ---- 區塊 4：對照表 ----
-  function leanText(lean) {
-    if (lean === "yellow") return "黃み寄り";
-    if (lean === "blue") return "青み寄り";
-    return "";
-  }
-
+  // ---- 區塊 4：對照表（版型依 ref/IMG_1378~1380 原照片） ----
   function colorOfEntry(e) {
     return e.tone === null ? getNeutralColor(e.neutralValue) : getColor(e.tone, e.hue);
   }
 
+  // 單一色卡：色塊 + PCCS 記號 / Munsell 標記 / 三屬性
   function makeItem(e) {
     var item = document.createElement("div");
     item.className = "ref-item";
@@ -73,26 +68,84 @@
 
     var txt = document.createElement("div");
     txt.className = "ref-text";
-    var lean = leanText(e.lean);
     txt.innerHTML =
       '<span class="ref-pccs">' + e.pccs + "</span>" +
-      (lean ? '<span class="ref-lean">' + lean + "</span>" : "") +
       '<span class="ref-munsell">' + e.munsell + "</span>" +
       '<span class="ref-triple">(' + e.pccsTriple + ")</span>";
     item.appendChild(txt);
     return item;
   }
 
-  function renderRefSection(containerId, filterFn) {
-    var container = document.getElementById(containerId);
-    MUNSELL_REF.filter(filterFn).forEach(function (e) {
-      container.appendChild(makeItem(e));
+  function pick(list, fn) { return list.filter(fn)[0]; }
+  function el(cls) { var d = document.createElement("div"); d.className = cls; return d; }
+
+  // 色相：6 類別列 ×（類別 | 黃み寄り | 青み寄り）— 對照 IMG_1378
+  function renderHueTable() {
+    var box = document.getElementById("ref-hue");
+    box.className = "ref-lean-table";
+    var head = el("ref-lean-row ref-table-head");
+    head.innerHTML = '<span class="ref-cat"></span>' +
+      '<span class="ref-col-label">黃み寄り</span><span class="ref-col-label">青み寄り</span>';
+    box.appendChild(head);
+
+    ["赤", "黃", "綠", "青", "粉", "茶"].forEach(function (cat) {
+      var rows = MUNSELL_REF.filter(function (e) { return e.group === "hue" && e.category === cat; });
+      var row = el("ref-lean-row");
+      var label = el("ref-cat");
+      label.textContent = "【" + cat + "】";
+      row.appendChild(label);
+      row.appendChild(makeItem(pick(rows, function (e) { return e.lean === "yellow"; })));
+      row.appendChild(makeItem(pick(rows, function (e) { return e.lean === "blue"; })));
+      box.appendChild(row);
+    });
+  }
+
+  // 明度：2 欄（黃 5Y 系 / 青紫 PB 系）× 4 列，由亮到暗 — 對照 IMG_1379 有彩色
+  function renderValueTable() {
+    var box = document.getElementById("ref-value");
+    box.className = "ref-col-table";
+    var head = el("ref-col-row ref-table-head");
+    head.innerHTML = '<span class="ref-col-label">黃（5Y 系）</span>' +
+      '<span class="ref-col-label">青紫（PB 系）</span>';
+    box.appendChild(head);
+
+    var ySeries = MUNSELL_REF.filter(function (e) { return e.group === "value" && e.hue === 8; });
+    var pbSeries = MUNSELL_REF.filter(function (e) { return e.group === "value" && e.hue === 20; });
+    for (var i = 0; i < ySeries.length; i++) {
+      var row = el("ref-col-row");
+      row.appendChild(makeItem(ySeries[i]));
+      row.appendChild(makeItem(pbSeries[i]));
+      box.appendChild(row);
+    }
+  }
+
+  // 無彩色：2×2 — 對照 IMG_1379 無彩色
+  function renderNeutral() {
+    var box = document.getElementById("ref-neutral");
+    box.className = "ref-grid";
+    MUNSELL_REF.filter(function (e) { return e.group === "value" && e.tone === null; })
+      .forEach(function (e) { box.appendChild(makeItem(e)); });
+  }
+
+  // 彩度：4 個色相區塊（2×2），每塊縱向 3 階由高到低 — 對照 IMG_1380
+  function renderChromaBlocks() {
+    var box = document.getElementById("ref-chroma");
+    box.className = "ref-chroma-blocks";
+    ["赤", "黃綠", "青", "紫"].forEach(function (cat) {
+      var items = MUNSELL_REF.filter(function (e) { return e.group === "chroma" && e.category === cat; });
+      var block = el("ref-chroma-block");
+      var head = el("ref-chroma-head");
+      var family = items[0].munsell.match(/^[0-9.]+[A-Z]+/)[0]; // 取 Munsell 色相，如 4R
+      head.textContent = cat + "（" + family + " 系）";
+      block.appendChild(head);
+      items.forEach(function (e) { block.appendChild(makeItem(e)); });
+      box.appendChild(block);
     });
   }
 
   renderWheel();
-  renderRefSection("ref-hue", function (e) { return e.group === "hue"; });
-  renderRefSection("ref-value", function (e) { return e.group === "value" && e.tone !== null; });
-  renderRefSection("ref-neutral", function (e) { return e.group === "value" && e.tone === null; });
-  renderRefSection("ref-chroma", function (e) { return e.group === "chroma"; });
+  renderHueTable();
+  renderValueTable();
+  renderNeutral();
+  renderChromaBlocks();
 })();

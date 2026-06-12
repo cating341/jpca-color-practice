@@ -42,17 +42,38 @@
 /* ---- 區塊 3：記憶方法 ---- */
 .memory-list li { margin-bottom: 0.6rem; font-size: 0.95rem; }
 
-/* ---- 區塊 4：對照表 ---- */
+/* ---- 區塊 4：對照表（版型依原照片 IMG_1378~1380） ---- */
 .ref-subtitle { margin: 1.5rem 0 0.5rem; font-size: 1rem; color: #333; }
-.ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
-.ref-item { display: flex; align-items: center; gap: 0.75rem; border: 1px solid #eee; border-radius: 8px; padding: 0.5rem 0.75rem; }
+
+/* 單一色卡（共用） */
+.ref-item { display: flex; align-items: center; gap: 0.6rem; }
 .ref-swatch { width: 56px; height: 40px; border-radius: 4px; flex-shrink: 0; box-shadow: 0 1px 3px rgba(0,0,0,0.15); }
-.ref-text { font-size: 0.85rem; line-height: 1.4; }
+.ref-text { font-size: 0.82rem; line-height: 1.35; }
 .ref-text .ref-pccs { font-weight: bold; }
-.ref-text .ref-lean { color: #888; font-size: 0.78rem; margin-left: 0.3em; }
 .ref-text .ref-munsell { display: block; color: #2563eb; }
-.ref-text .ref-triple { display: block; color: #888; font-size: 0.78rem; }
+.ref-text .ref-triple { display: block; color: #888; font-size: 0.76rem; }
+
+/* 欄標題（黃み寄り／青み寄り、5Y 系／PB 系） */
+.ref-table-head { color: #555; font-weight: bold; font-size: 0.85rem; }
+.ref-col-label { text-align: left; }
+
+/* 色相：類別 | 黃み寄り | 青み寄り */
+.ref-lean-table { display: flex; flex-direction: column; gap: 0.5rem; }
+.ref-lean-row { display: grid; grid-template-columns: 3.2em 1fr 1fr; gap: 0.75rem; align-items: center; }
+.ref-cat { font-weight: bold; font-size: 0.9rem; }
+
+/* 明度：黃 5Y 系 | 青紫 PB 系 */
+.ref-col-table { display: flex; flex-direction: column; gap: 0.5rem; }
+.ref-col-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; align-items: center; }
+
+/* 無彩色：2×2 */
+.ref-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+
+/* 彩度：4 個色相區塊（2×2），每塊縱向 3 階 */
+.ref-chroma-blocks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+.ref-chroma-block { border: 1px solid #eee; border-radius: 8px; padding: 0.6rem 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+.ref-chroma-head { font-weight: bold; font-size: 0.88rem; color: #333; }
 
 @media (max-width: 600px) {
-  .ref-grid { grid-template-columns: 1fr; }
+  .ref-grid, .ref-chroma-blocks { grid-template-columns: 1fr; }
 }
