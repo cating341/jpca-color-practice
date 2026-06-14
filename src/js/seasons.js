@@ -1,4 +1,6 @@
 (function () {
+  'use strict';
+
   const seasons = window.SEASONS;
   const root = document.getElementById('seasons-root');
   const matrixEl = document.getElementById('quadrant-matrix');
@@ -10,14 +12,20 @@
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
     ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  // 取印象關鍵字列（依標籤名查找，避免位置耦合）
+  const keywordsOf = (s) => {
+    const row = s.attrs.find(([k]) => k.indexOf('印象') === 0);
+    return row ? row[1] : '';
+  };
+
   // --- 四季定位矩陣 ---
   function matrixCell(key) {
     const s = byKey[key];
     if (!s) return '';
     return (
-      `<a class="q-cell" href="#season-${s.key}" style="--accent:${s.accent}">` +
+      `<a class="q-cell" href="#season-${esc(s.key)}" style="--accent:${esc(s.accent)}">` +
       `<span class="q-name">${esc(s.emoji)} ${esc(s.name)}</span>` +
-      `<span class="q-kw">${esc(s.attrs[5][1])}</span>` +
+      `<span class="q-kw">${esc(keywordsOf(s))}</span>` +
       `</a>`
     );
   }
@@ -34,6 +42,7 @@
   function swatchCard(c) {
     return (
       `<div class="swatch" data-hex="${esc(c.hex)}" tabindex="0" role="button" ` +
+      `aria-label="${esc(c.name)} ${esc(c.hex)}，點擊複製" ` +
       `title="點擊複製 ${esc(c.hex)}">` +
       `<div class="chip" style="background:${esc(c.hex)}"></div>` +
       `<div class="sw-meta"><b>${esc(c.name)}</b><span>${esc(c.hex)}</span></div>` +
@@ -43,6 +52,7 @@
   function fullCell(hex) {
     return (
       `<div class="full-cell" data-hex="${esc(hex)}" tabindex="0" role="button" ` +
+      `aria-label="${esc(hex)}，點擊複製" ` +
       `style="background:${esc(hex)}" title="點擊複製 ${esc(hex)}"></div>`
     );
   }
@@ -53,7 +63,7 @@
   }
   function sectionHTML(s) {
     return (
-      `<section class="season-section" id="season-${s.key}" style="--accent:${s.accent}">` +
+      `<section class="season-section" id="season-${esc(s.key)}" style="--accent:${esc(s.accent)}">` +
       `<h2><span class="season-emoji">${esc(s.emoji)}</span>${esc(s.name)}</h2>` +
       `<p class="season-blurb">${esc(s.blurb)}</p>` +
       `<div class="season-body">` +
@@ -68,18 +78,9 @@
   }
   root.innerHTML = seasons.map(sectionHTML).join('');
 
-  // --- 展開 / 收合 ---
-  root.addEventListener('click', (e) => {
-    const btn = e.target.closest('.full-toggle');
-    if (!btn) return;
-    const grid = btn.nextElementSibling;
-    const open = grid.classList.toggle('hidden') === false;
-    btn.setAttribute('aria-expanded', String(open));
-    btn.textContent = open ? '▾ 收合完整色票' : '▸ 展開完整 24 色票';
-  });
-
-  // --- 點擊複製 HEX ---
+  // --- 複製提示 ---
   let toast;
+  let toastTimer;
   function showToast(msg) {
     if (!toast) {
       toast = document.createElement('div');
@@ -88,8 +89,8 @@
     }
     toast.textContent = msg;
     toast.classList.add('show');
-    clearTimeout(showToast._t);
-    showToast._t = setTimeout(() => toast.classList.remove('show'), 1200);
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 1200);
   }
   function copyHex(el) {
     const hex = el.getAttribute('data-hex');
@@ -97,11 +98,23 @@
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(hex).then(
         () => showToast('已複製 ' + hex),
-        () => {}
+        () => showToast('複製失敗，請手動複製 ' + hex)
       );
+    } else {
+      showToast('複製失敗，請手動複製 ' + hex);
     }
   }
+
+  // --- 事件委派：展開/收合 + 點擊複製 ---
   root.addEventListener('click', (e) => {
+    const btn = e.target.closest('.full-toggle');
+    if (btn) {
+      const grid = btn.nextElementSibling;
+      const open = grid.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? '▾ 收合完整色票' : '▸ 展開完整 24 色票';
+      return;
+    }
     const el = e.target.closest('[data-hex]');
     if (el) copyHex(el);
   });
