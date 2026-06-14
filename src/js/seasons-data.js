@@ -7,7 +7,6 @@ const SEASONS = [
     name: '春 Spring',
     emoji: '🌸',
     accent: '#EF9A2E',
-    quadrant: { baseLabel: '黃底（暖）', valueLabel: '明亮 / 淺' },
     blurb: '明亮、溫暖、清新有朝氣的清色。色彩鮮嫩通透，像春日花園與嫩芽。',
     attrs: [
       ['底色 Base', '黃底（暖色傾向）'],
@@ -43,7 +42,6 @@ const SEASONS = [
     name: '夏 Summer',
     emoji: '🌊',
     accent: '#8C9FC7',
-    quadrant: { baseLabel: '藍底（冷）', valueLabel: '明亮 / 淺' },
     blurb: '柔和、優雅、清涼帶灰的濁色。色彩粉嫩朦朧，像薰衣草與晨霧水彩。',
     attrs: [
       ['底色 Base', '藍底（冷色傾向）'],
@@ -79,7 +77,6 @@ const SEASONS = [
     name: '秋 Autumn',
     emoji: '🍂',
     accent: '#B5762E',
-    quadrant: { baseLabel: '黃底（暖）', valueLabel: '深沉 / 濃' },
     blurb: '沉穩、濃郁、成熟的大地色。色彩厚實帶黃，像楓葉、香料與秋收。',
     attrs: [
       ['底色 Base', '黃底（暖色傾向）'],
@@ -115,7 +112,6 @@ const SEASONS = [
     name: '冬 Winter',
     emoji: '❄️',
     accent: '#4E3E8A',
-    quadrant: { baseLabel: '藍底（冷）', valueLabel: '深沉 / 濃' },
     blurb: '鮮明、強烈、俐落的高對比色。色彩純粹銳利，像雪夜、寶石與都會夜景。',
     attrs: [
       ['底色 Base', '藍底（冷色傾向）'],

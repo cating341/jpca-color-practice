@@ -1,4 +1,6 @@
 .seasons-header {
+  max-width: 980px;
+  margin: 0 auto;
   padding: 24px 20px 16px;
   text-align: center;
 }
