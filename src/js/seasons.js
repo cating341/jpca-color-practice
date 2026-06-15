@@ -51,14 +51,11 @@
   }
   function fullCell(hex) {
     const match = (typeof window.nearestPCCS === 'function') ? window.nearestPCCS(hex) : null;
-    const sub = match
-      ? (match.hueName ? `${esc(match.toneZh)}·${esc(match.hueName)}` : esc(match.toneZh))
-      : '';
     const lab = match
-      ? `<div class="pccs-lab"><b>${esc(match.notation)}</b><span>${sub}</span></div>`
+      ? `<div class="pccs-lab"><b>${esc(match.notation)}</b></div>`
       : '';
     const aria = match
-      ? `${esc(hex)}，最接近 PCCS ${esc(match.notation)} ${sub}，點擊複製`
+      ? `${esc(hex)}，最接近 PCCS ${esc(match.notation)}，點擊複製`
       : `${esc(hex)}，點擊複製`;
     return (
       `<div class="full-cell" data-hex="${esc(hex)}" tabindex="0" role="button" ` +
