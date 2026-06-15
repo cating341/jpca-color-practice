@@ -66,7 +66,7 @@
   var CANDIDATES = buildCandidates();
 
   function nearestPCCS(hex) {
-    if (!hex) return null;
+    if (!hex || !/^#[0-9a-fA-F]{6}$/.test(hex)) return null;
     var target = hexToLab(hex);
     var best = null, bestD = Infinity;
     for (var i = 0; i < CANDIDATES.length; i++) {
