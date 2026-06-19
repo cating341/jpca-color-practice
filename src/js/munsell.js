@@ -12,43 +12,140 @@
   }
 
   var SVGNS = "http://www.w3.org/2000/svg";
+  var selectedCode = null;
 
-  // ---- 區塊 2：10 主要色相環 ----
+  // ---- 區塊 2：10 主要色相環（色點為實測色 + 1–10 刻度 + 可點擊展開） ----
   function renderWheel() {
     var svg = document.getElementById("munsell-wheel");
-    var R = 120;        // 色點環半徑
-    var dotR = 26;      // 色點半徑
-    var labelR = 158;   // munsell 標籤半徑
+    var hasSamples = (typeof MUNSELL_HUE_SAMPLES !== "undefined");
+    var canRamp = hasSamples && typeof munsellFamilyRamp === "function";
+    var R = 110;        // 色點環半徑
+    var dotR = 22;      // 色點半徑
+    var labelR = 170;   // munsell 標籤半徑
+
+    if (hasSamples) {
+      var ring = document.createElementNS(SVGNS, "circle");
+      ring.setAttribute("cx", 0);
+      ring.setAttribute("cy", 0);
+      ring.setAttribute("r", 150);
+      ring.setAttribute("class", "wheel-ring");
+      svg.appendChild(ring);
+    }
+
     MUNSELL_HUE_WHEEL.forEach(function (h, i) {
-      var angle = (-90 + i * 36) * Math.PI / 180; // 從正上方順時針
+      var angleDeg = -90 + i * 36; // 從正上方順時針
+      var angle = angleDeg * Math.PI / 180;
       var x = R * Math.cos(angle);
       var y = R * Math.sin(angle);
+      var dotColor = hasSamples ? MUNSELL_HUE_SAMPLES[h.code][1].hex : getColor(h.tone, h.hue);
+
+      // 1–10 刻度：每族 10 條，n=5 對齊色點（該族色）、n=10 為族邊界（深粗線）
+      if (hasSamples) {
+        for (var n = 1; n <= 10; n++) {
+          var tAng = (angleDeg + (n - 5) * 3.6) * Math.PI / 180;
+          var boundary = (n === 10), rep = (n === 5);
+          var r1 = boundary ? 138 : (rep ? 140 : 143);
+          var r2 = 156;
+          var tick = document.createElementNS(SVGNS, "line");
+          tick.setAttribute("x1", r1 * Math.cos(tAng));
+          tick.setAttribute("y1", r1 * Math.sin(tAng));
+          tick.setAttribute("x2", r2 * Math.cos(tAng));
+          tick.setAttribute("y2", r2 * Math.sin(tAng));
+          tick.setAttribute("class",
+            boundary ? "wheel-tick wheel-tick-boundary" : (rep ? "wheel-tick wheel-tick-rep" : "wheel-tick"));
+          if (rep) tick.setAttribute("stroke", dotColor);
+          svg.appendChild(tick);
+        }
+      }
+
+      // 可點擊色點群組
+      var g = document.createElementNS(SVGNS, "g");
+      g.setAttribute("class", "wheel-dot");
+      g.setAttribute("data-code", h.code);
+      if (canRamp) {
+        g.setAttribute("role", "button");
+        g.setAttribute("tabindex", "0");
+        g.setAttribute("aria-label", h.code + " " + h.zh + " 族，點擊展開 1–10 色尺");
+      }
 
       var circle = document.createElementNS(SVGNS, "circle");
       circle.setAttribute("cx", x);
       circle.setAttribute("cy", y);
       circle.setAttribute("r", dotR);
-      circle.setAttribute("fill", getColor(h.tone, h.hue));
+      circle.setAttribute("fill", dotColor);
       circle.setAttribute("stroke", "#fff");
       circle.setAttribute("stroke-width", "2");
-      svg.appendChild(circle);
+      g.appendChild(circle);
 
       var code = document.createElementNS(SVGNS, "text");
       code.setAttribute("x", x);
       code.setAttribute("y", y);
       code.setAttribute("class", "wheel-dot-label");
       code.textContent = h.code;
-      svg.appendChild(code);
+      g.appendChild(code);
 
-      var lx = labelR * Math.cos(angle);
-      var ly = labelR * Math.sin(angle);
+      svg.appendChild(g);
+
       var ml = document.createElementNS(SVGNS, "text");
-      ml.setAttribute("x", lx);
-      ml.setAttribute("y", ly);
+      ml.setAttribute("x", labelR * Math.cos(angle));
+      ml.setAttribute("y", labelR * Math.sin(angle));
       ml.setAttribute("class", "wheel-munsell-label");
       ml.textContent = h.munsell;
       svg.appendChild(ml);
     });
+
+    if (canRamp) {
+      svg.addEventListener("click", function (e) {
+        var g = e.target.closest(".wheel-dot");
+        if (g) selectFamily(g.getAttribute("data-code"));
+      });
+      svg.addEventListener("keydown", function (e) {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        var g = e.target.closest(".wheel-dot");
+        if (g) { e.preventDefault(); selectFamily(g.getAttribute("data-code")); }
+      });
+      selectFamily("R"); // 預設展開 R 族
+    }
+  }
+
+  // 點選某族：更新選取樣式並渲染色尺
+  function selectFamily(code) {
+    selectedCode = code;
+    var svg = document.getElementById("munsell-wheel");
+    var dots = svg.querySelectorAll(".wheel-dot");
+    for (var i = 0; i < dots.length; i++) {
+      if (dots[i].getAttribute("data-code") === code) dots[i].classList.add("is-selected");
+      else dots[i].classList.remove("is-selected");
+    }
+    renderRamp(code);
+  }
+
+  // 渲染該族 1–10 連續色尺（樣式 2）
+  function renderRamp(code) {
+    var box = document.getElementById("hue-ramp");
+    if (!box) return;
+    var ramp = munsellFamilyRamp(code);
+    if (!ramp) { box.innerHTML = ""; return; }
+    var idx = MUNSELL_HUE_ORDER.indexOf(code);
+    var prevCode = MUNSELL_HUE_ORDER[(idx + 9) % 10];
+    var nextCode = MUNSELL_HUE_ORDER[(idx + 1) % 10];
+    var entry = MUNSELL_HUE_WHEEL.filter(function (h) { return h.code === code; })[0];
+    var zh = entry ? entry.zh : "";
+    var repHex = MUNSELL_HUE_SAMPLES[code][1].hex;
+
+    var cells = ramp.map(function (s) {
+      var cls = "ramp-cell" + (s.step === 5 ? " ramp-cell-rep" : "");
+      var tag = s.step === 5 ? '<span class="ramp-rep-tag">★代表</span>' : "";
+      return '<div class="' + cls + '" style="background:' + s.hex + '">' +
+        tag + '<span class="ramp-num">' + s.step + '</span></div>';
+    }).join("");
+
+    box.innerHTML =
+      '<div class="ramp-title"><b style="color:' + repHex + '">' + code + '（' + zh + '）</b>' +
+      ' 族 — 再分 1–10（5＝代表 5' + code + '，端點為實測色）</div>' +
+      '<div class="ramp-bar">' + cells + '</div>' +
+      '<div class="ramp-ends"><span>← 接 ' + prevCode + ' 族</span>' +
+      '<span>10' + code + '｜接 ' + nextCode + ' 族 →</span></div>';
   }
 
   // ---- 區塊 2 附表：各主要色相純色（vivid）的最大彩度 ----
