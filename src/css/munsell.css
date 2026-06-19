@@ -39,6 +39,28 @@
 .wheel-dot-label { font-size: 13px; font-weight: bold; fill: #fff; text-anchor: middle; dominant-baseline: central; }
 .wheel-munsell-label { font-size: 11px; fill: #333; text-anchor: middle; dominant-baseline: central; }
 
+/* 1–10 刻度環與可點擊色點 */
+.wheel-ring { fill: none; stroke: #ddd; stroke-width: 1; }
+.wheel-tick { stroke: #c4c4c4; stroke-width: 1; }
+.wheel-tick-rep { stroke-width: 2; }
+.wheel-tick-boundary { stroke: #333; stroke-width: 2; }
+.wheel-dot { cursor: pointer; }
+.wheel-dot circle { transition: stroke 0.12s ease, stroke-width 0.12s ease; }
+.wheel-dot.is-selected circle { stroke: #111; stroke-width: 3; }
+.wheel-dot:focus-visible { outline: none; }
+.wheel-dot:focus-visible circle { stroke: #111; stroke-width: 3; }
+
+/* 點擊展開：該族 1–10 連續色尺 */
+.hue-ramp { max-width: 560px; margin: 1rem auto 0; }
+.ramp-title { text-align: center; font-size: 0.85rem; color: #555; margin-bottom: 0.4rem; }
+.ramp-bar { display: flex; border-radius: 8px; overflow: hidden; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.2); }
+.ramp-cell { position: relative; flex: 1; height: 50px; display: flex; align-items: flex-end; justify-content: center; }
+.ramp-cell-rep { outline: 3px solid #111; outline-offset: -3px; z-index: 1; }
+.ramp-num { font-size: 10px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55); padding-bottom: 3px; }
+.ramp-cell-rep .ramp-num { font-weight: bold; }
+.ramp-rep-tag { position: absolute; top: 2px; left: 0; right: 0; text-align: center; font-size: 8px; color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6); }
+.ramp-ends { display: flex; justify-content: space-between; font-size: 9px; color: #999; margin-top: 3px; }
+
 /* 各主要色相最大彩度附表 */
 .chroma-max-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
 .chroma-max-cell { display: flex; align-items: center; gap: 0.6rem; border: 1px solid #eee; border-radius: 8px; padding: 0.4rem 0.6rem; }
