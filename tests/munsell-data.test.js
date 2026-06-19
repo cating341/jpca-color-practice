@@ -79,4 +79,25 @@ FAMS.forEach(function (f) {
 assert.strictEqual(m.MUNSELL_HUE_SAMPLES.R[1].hex, "#c35656", "5R 實測色");
 assert.strictEqual(m.MUNSELL_HUE_SAMPLES.B[3].hex, "#0083ba", "10B 實測色");
 
+// ---- munsellFamilyRamp：1–10 連續色尺（4 實測錨點＋前族 10 內插） ----
+var rampR = m.munsellFamilyRamp("R");
+assert.strictEqual(rampR.length, 10, "R 族色尺 10 階");
+rampR.forEach(function (s, i) {
+  assert.strictEqual(s.step, i + 1, "step 依序 1..10");
+  assert.ok(/^#[0-9a-f]{6}$/.test(s.hex), "step " + s.step + " hex 合法：" + s.hex);
+});
+// 端點為實測色
+assert.strictEqual(rampR[4].hex, "#c35656", "step5 = 實測 5R");
+assert.strictEqual(rampR[4].measured, true, "step5 標記 measured");
+assert.strictEqual(rampR[9].hex, "#c15a38", "step10 = 實測 10R");
+assert.strictEqual(rampR[9].measured, true, "step10 標記 measured");
+assert.strictEqual(rampR[0].measured, false, "step1 為內插（非 measured）");
+// 各族都能產生 10 階
+m.MUNSELL_HUE_ORDER.forEach(function (f) {
+  assert.strictEqual(m.munsellFamilyRamp(f).length, 10, f + " 族色尺 10 階");
+  assert.strictEqual(m.munsellFamilyRamp(f)[4].hex, m.MUNSELL_HUE_SAMPLES[f][1].hex, f + " step5 = 實測 5" + f);
+});
+// 無效族碼回 null
+assert.strictEqual(m.munsellFamilyRamp("ZZ"), null, "無效族碼回 null");
+
 console.log("munsell-data tests passed");

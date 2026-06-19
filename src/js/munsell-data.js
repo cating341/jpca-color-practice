@@ -55,6 +55,49 @@ var MUNSELL_HUE_SAMPLES = {
   RP: [{ n: "2.5RP", hex: "#b15c90" }, { n: "5RP", hex: "#b95982" }, { n: "7.5RP", hex: "#bd5777" }, { n: "10RP", hex: "#c0566d" }]
 };
 
+// 兩 HEX 之 sRGB 線性內插（f=0→A、f=1→B）；本檔自帶、不跨檔依賴。
+function mix2(hexA, hexB, f) {
+  function ch(h, i) { return parseInt(h.slice(i, i + 2), 16); }
+  function c(v) { return ("0" + Math.round(v).toString(16)).slice(-2); }
+  var ra = ch(hexA, 1), ga = ch(hexA, 3), ba = ch(hexA, 5);
+  var rb = ch(hexB, 1), gb = ch(hexB, 3), bb = ch(hexB, 5);
+  return "#" + c(ra + (rb - ra) * f) + c(ga + (gb - ga) * f) + c(ba + (bb - ba) * f);
+}
+
+// 回傳某族 1–10 連續色尺：[{ step:1..10, hex, measured }]
+// 錨點（依色相位置）：pos0＝前一族的 10、pos2.5/5/7.5/10＝本族實測子階。
+// step5→實測 5X、step10→實測 10X（measured=true）；其餘為內插。
+function munsellFamilyRamp(code) {
+  var fam = MUNSELL_HUE_SAMPLES[code];
+  if (!fam) return null;
+  var idx = MUNSELL_HUE_ORDER.indexOf(code);
+  var prev10 = MUNSELL_HUE_SAMPLES[MUNSELL_HUE_ORDER[(idx + 9) % 10]][3].hex;
+  var anchors = [
+    { p: 0,   hex: prev10 },
+    { p: 2.5, hex: fam[0].hex },
+    { p: 5,   hex: fam[1].hex },
+    { p: 7.5, hex: fam[2].hex },
+    { p: 10,  hex: fam[3].hex }
+  ];
+  var out = [];
+  for (var n = 1; n <= 10; n++) {
+    var hex;
+    if (n >= 10) {
+      hex = fam[3].hex;
+    } else {
+      for (var k = 0; k < anchors.length - 1; k++) {
+        if (n >= anchors[k].p && n <= anchors[k + 1].p) {
+          var t = (n - anchors[k].p) / (anchors[k + 1].p - anchors[k].p);
+          hex = mix2(anchors[k].hex, anchors[k + 1].hex, t);
+          break;
+        }
+      }
+    }
+    out.push({ step: n, hex: hex, measured: (n === 5 || n === 10) });
+  }
+  return out;
+}
+
 // ---- PCCS ↔ Munsell 對照表（來源：ref/IMG_1378 色相、ref/IMG_1379 明度） ----
 // group: "hue"（IMG_1378）｜"value"（IMG_1379）
 // lean:  "yellow"（黃み寄り）｜"blue"（青み寄り）｜null
@@ -112,6 +155,7 @@ if (typeof module !== "undefined" && module.exports) {
     MUNSELL_HUE_WHEEL: MUNSELL_HUE_WHEEL,
     MUNSELL_REF: MUNSELL_REF,
     MUNSELL_HUE_ORDER: MUNSELL_HUE_ORDER,
-    MUNSELL_HUE_SAMPLES: MUNSELL_HUE_SAMPLES
+    MUNSELL_HUE_SAMPLES: MUNSELL_HUE_SAMPLES,
+    munsellFamilyRamp: munsellFamilyRamp
   };
 }
