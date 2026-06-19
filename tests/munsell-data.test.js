@@ -64,4 +64,19 @@ m.MUNSELL_REF.forEach(function (e) {
   }
 });
 
+// ---- MUNSELL_HUE_SAMPLES：40 色相實測 HEX（renotation V5/C10） ----
+var FAMS = ["R", "YR", "Y", "GY", "G", "BG", "B", "PB", "P", "RP"];
+assert.deepStrictEqual(Object.keys(m.MUNSELL_HUE_SAMPLES), FAMS, "SAMPLES 含 10 族、順序 R..RP");
+FAMS.forEach(function (f) {
+  var arr = m.MUNSELL_HUE_SAMPLES[f];
+  assert.strictEqual(arr.length, 4, f + " 族 4 個子階");
+  var subs = ["2.5", "5", "7.5", "10"];
+  arr.forEach(function (e, i) {
+    assert.strictEqual(e.n, subs[i] + f, f + " 第 " + i + " 筆 notation=" + subs[i] + f);
+    assert.ok(/^#[0-9a-f]{6}$/.test(e.hex), f + " " + e.n + " hex 合法：" + e.hex);
+  });
+});
+assert.strictEqual(m.MUNSELL_HUE_SAMPLES.R[1].hex, "#c35656", "5R 實測色");
+assert.strictEqual(m.MUNSELL_HUE_SAMPLES.B[3].hex, "#0083ba", "10B 實測色");
+
 console.log("munsell-data tests passed");

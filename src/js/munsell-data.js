@@ -36,6 +36,25 @@ var MUNSELL_HUE_WHEEL = [
   { code: "RP", munsell: "5RP", zh: "紅紫", tone: "v", hue: 24, vivid: "6RP4/12.5" }
 ];
 
+// ---- 40 色相實測 HEX（Munsell renotation，V=5、C=10，彩度一致） ----
+// 來源：erwinkn/munsell-json（1943 renotation 資料，illuminant C→D65，
+//       超出 sRGB 者映射到最接近色）。每族取 2.5/5/7.5/10 四個實測子階。
+// ⚠️ 本陣列為外部權威「量測」色票，無法由 pccs-data 推導，是本檔唯一硬編色彩處；
+//    其餘色塊仍一律由 pccs-data 的 getColor／getNeutralColor 產生。
+var MUNSELL_HUE_ORDER = ["R", "YR", "Y", "GY", "G", "BG", "B", "PB", "P", "RP"];
+var MUNSELL_HUE_SAMPLES = {
+  R:  [{ n: "2.5R",  hex: "#c25662" }, { n: "5R",  hex: "#c35656" }, { n: "7.5R",  hex: "#c3584a" }, { n: "10R",  hex: "#c15a38" }],
+  YR: [{ n: "2.5YR", hex: "#bc5f29" }, { n: "5YR", hex: "#b56419" }, { n: "7.5YR", hex: "#ae6902" }, { n: "10YR", hex: "#a56e00" }],
+  Y:  [{ n: "2.5Y",  hex: "#9d7200" }, { n: "5Y",  hex: "#947600" }, { n: "7.5Y",  hex: "#8b7a00" }, { n: "10Y",  hex: "#817d00" }],
+  GY: [{ n: "2.5GY", hex: "#748100" }, { n: "5GY", hex: "#648400" }, { n: "7.5GY", hex: "#49890c" }, { n: "10GY", hex: "#298b2f" }],
+  G:  [{ n: "2.5G",  hex: "#008d4d" }, { n: "5G",  hex: "#008e5d" }, { n: "7.5G",  hex: "#008e67" }, { n: "10G",  hex: "#008e70" }],
+  BG: [{ n: "2.5BG", hex: "#008f7a" }, { n: "5BG", hex: "#008e87" }, { n: "7.5BG", hex: "#008e92" }, { n: "10BG", hex: "#008d9e" }],
+  B:  [{ n: "2.5B",  hex: "#008ba7" }, { n: "5B",  hex: "#0089b1" }, { n: "7.5B",  hex: "#0086b6" }, { n: "10B",  hex: "#0083ba" }],
+  PB: [{ n: "2.5PB", hex: "#1d7fbc" }, { n: "5PB", hex: "#427bbd" }, { n: "7.5PB", hex: "#6575bb" }, { n: "10PB", hex: "#7b6fb8" }],
+  P:  [{ n: "2.5P",  hex: "#896ab2" }, { n: "5P",  hex: "#9567ac" }, { n: "7.5P",  hex: "#a062a3" }, { n: "10P",  hex: "#a95f9a" }],
+  RP: [{ n: "2.5RP", hex: "#b15c90" }, { n: "5RP", hex: "#b95982" }, { n: "7.5RP", hex: "#bd5777" }, { n: "10RP", hex: "#c0566d" }]
+};
+
 // ---- PCCS ↔ Munsell 對照表（來源：ref/IMG_1378 色相、ref/IMG_1379 明度） ----
 // group: "hue"（IMG_1378）｜"value"（IMG_1379）
 // lean:  "yellow"（黃み寄り）｜"blue"（青み寄り）｜null
@@ -91,6 +110,8 @@ if (typeof module !== "undefined" && module.exports) {
   module.exports = {
     parseMunsell: parseMunsell,
     MUNSELL_HUE_WHEEL: MUNSELL_HUE_WHEEL,
-    MUNSELL_REF: MUNSELL_REF
+    MUNSELL_REF: MUNSELL_REF,
+    MUNSELL_HUE_ORDER: MUNSELL_HUE_ORDER,
+    MUNSELL_HUE_SAMPLES: MUNSELL_HUE_SAMPLES
   };
 }
