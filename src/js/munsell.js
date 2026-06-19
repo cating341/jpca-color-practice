@@ -12,7 +12,6 @@
   }
 
   var SVGNS = "http://www.w3.org/2000/svg";
-  var selectedCode = null;
 
   // ---- 區塊 2：10 主要色相環（色點為實測色 + 1–10 刻度 + 可點擊展開） ----
   function renderWheel() {
@@ -110,7 +109,6 @@
 
   // 點選某族：更新選取樣式並渲染色尺
   function selectFamily(code) {
-    selectedCode = code;
     var svg = document.getElementById("munsell-wheel");
     var dots = svg.querySelectorAll(".wheel-dot");
     for (var i = 0; i < dots.length; i++) {

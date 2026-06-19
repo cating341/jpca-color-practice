@@ -82,15 +82,11 @@ function munsellFamilyRamp(code) {
   var out = [];
   for (var n = 1; n <= 10; n++) {
     var hex;
-    if (n >= 10) {
-      hex = fam[3].hex;
-    } else {
-      for (var k = 0; k < anchors.length - 1; k++) {
-        if (n >= anchors[k].p && n <= anchors[k + 1].p) {
-          var t = (n - anchors[k].p) / (anchors[k + 1].p - anchors[k].p);
-          hex = mix2(anchors[k].hex, anchors[k + 1].hex, t);
-          break;
-        }
+    for (var k = 0; k < anchors.length - 1; k++) {
+      if (n >= anchors[k].p && n <= anchors[k + 1].p) {
+        var t = (n - anchors[k].p) / (anchors[k + 1].p - anchors[k].p);
+        hex = mix2(anchors[k].hex, anchors[k + 1].hex, t);
+        break;
       }
     }
     out.push({ step: n, hex: hex, measured: (n === 5 || n === 10) });
