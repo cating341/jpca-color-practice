@@ -37,10 +37,11 @@
     <!-- 區塊 2：10 主要色相環 -->
     <section class="munsell-section">
       <h2>Munsell 色相環（10 主要色相）</h2>
-      <p class="section-desc">5 主色相（R Y G B P）與 5 中間色相（YR GY BG PB RP）交替排列；圖中各色以該色族的代表色（5 號位）顯示。</p>
+      <p class="section-desc">5 主色相（R Y G B P）與 5 中間色相（YR GY BG PB RP）交替排列；圖中各色點為該族代表色（5 號位，Munsell 實測色 V5/C10）。外圈刻度示意每族再分 1–10；<b>點任一色點</b>可展開該族 1–10 連續色尺。</p>
       <div class="wheel-wrap">
-        <svg id="munsell-wheel" viewBox="-170 -170 340 340" aria-label="Munsell 10 主要色相環"></svg>
+        <svg id="munsell-wheel" viewBox="-185 -185 370 370" aria-label="Munsell 10 主要色相環"></svg>
       </div>
+      <div id="hue-ramp" class="hue-ramp" aria-live="polite"></div>
 
       <h3 class="ref-subtitle">各主要色相的最大彩度（純色 vivid）</h3>
       <p class="section-desc">每個色相所能達到的最高彩度不同：暖色（紅～黃）可達 13–14，藍綠（BG・B）最低約 10。下列為各色相純色的 Munsell 記號，斜線後的數字即最大彩度。</p>
@@ -55,6 +56,9 @@
         <li><b>H V/C 的順序</b>：斜線「/」前是<b>明度</b>、斜線後是<b>彩度</b>（Value 在前、Chroma 在後）。記成「先決定多亮，再決定多鮮」。</li>
         <li><b>無彩色用 N</b>：N = Neutral，只標明度（N9.5 接近白、N1.5 接近黑）。</li>
         <li><b>對應 PCCS 的直覺</b>：色相環順時針同向遞進；明度同樣是「數字大＝亮」，與 PCCS 明清色（加白）方向一致。</li>
+        <li><b>每族 1–10，5＝代表</b>：每個色族內部再分 1–10，<b>5 號位是代表（最典型）色</b>；所以環上標籤都寫成 5R、5Y…（5X）。</li>
+        <li><b>10 接下一族</b>：每族走到 10 就接下一族起點（10R 之後即 YR 族，10R｜1YR 為交界）。10 族 × 10 階 ＝ <b>100 色相</b>。</li>
+        <li><b>實測落在 2.5 步進</b>：真正量測的色票在 2.5／5／7.5／10，其餘整數（如 3R、7R）為內插——展開色尺即以這些實測值為端點生成。</li>
       </ul>
     </section>
 
