@@ -1,17 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&family=Noto+Sans+TC:wght@300;400;500;700&family=Roboto+Mono:wght@400;500&display=swap');
+
 :root {
-  --fg: #1a1a1a;
-  --bg: #ffffff;
-  --accent: #2563eb;
+  /* 色票實驗室 palette */
+  --fg: #1b1d21;
+  --fg-soft: #6a6f78;
+  --fg-faint: #9aa0a8;
+  --bg: #f9f9f4;              /* 暖米白底 */
+  --bg-soft: #f0f0e8;
+  --grid: #e9e7da;            /* 暖色網格線 — 低對比 */
+  --card: #ffffff;
+  --accent: #14746f;          /* 實驗室 teal */
+  --accent-soft: #e2efed;
+  --accent-2: #c2477f;        /* magenta 點綴 */
+  --accent-2-soft: #f7e7ef;
+  --line: #e4e6e9;
+  --line-strong: #d2d5da;
+  --mono: "Roboto Mono", ui-monospace, "SFMono-Regular", monospace;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Noto Sans TC", "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
   color: var(--fg);
-  background: var(--bg);
-  line-height: 1.6;
+  background-color: var(--bg);
+  /* 實驗室網格底 — 全頁面套用 */
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+                    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
+  background-position: -1px -1px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
 }
 
 header, main {
@@ -20,19 +40,89 @@ header, main {
   padding: 1.5rem;
 }
 
-h1 { color: var(--accent); }
+header { padding-top: 3.2rem; padding-bottom: 0.5rem; }
 
-.topic-nav { margin-top: 1.5rem; display: grid; gap: 1rem; }
+/* meta pill */
+.home-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 0.68rem; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--accent); background: var(--accent-soft);
+  padding: 0.3rem 0.8rem; border-radius: 5px; margin-bottom: 1.1rem;
+}
+
+h1 { color: var(--fg); font-weight: 700; font-size: 2rem; letter-spacing: 0.01em; margin: 0 0 0.6rem; }
+h1 .dot { color: var(--accent); }
+
+.home-lead { margin: 0 0 1.3rem; font-size: 0.9rem; color: var(--fg-soft); letter-spacing: 0.03em; }
+
+/* 頂部色相光譜條 */
+.home-spectrum {
+  display: flex; height: 10px; border-radius: 3px; overflow: hidden;
+  border: 1px solid var(--line-strong);
+}
+.home-spectrum span { flex: 1; }
+
+/* ---- 兩大分類：學習／測驗 ---- */
+.topic-group { margin-top: 2.8rem; }
+.group-head {
+  display: flex; align-items: center; gap: 0.6rem;
+  margin: 0 0 1.1rem; padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--line-strong);
+  font-size: 1.05rem; font-weight: 700; color: var(--fg); letter-spacing: 0.04em;
+}
+.group-icon {
+  flex: none; width: 26px; height: 26px; border-radius: 6px;
+  display: grid; place-items: center; font-size: 0.85rem; font-weight: 500;
+  background: var(--accent-soft); color: var(--accent);
+}
+.group-sub {
+  margin-left: auto; font-family: var(--mono);
+  font-size: 0.66rem; font-weight: 400; color: var(--fg-faint);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.topic-group.quiz .group-icon { background: var(--accent-2-soft); color: var(--accent-2); }
+
+/* ---- 主題卡：色票條＋代碼＋標題 ---- */
+.topic-nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.8rem; }
+@media (max-width: 600px) { .topic-nav { grid-template-columns: 1fr; } }
 
 .topic-card {
-  display: block;
-  border: 1px solid #e5e5e5;
-  border-radius: 8px;
-  padding: 1rem 1.25rem;
-  text-decoration: none;
-  color: var(--fg);
-  transition: border-color 0.15s, box-shadow 0.15s;
+  position: relative; display: flex; gap: 0; align-items: stretch;
+  text-decoration: none; color: var(--fg);
+  background: var(--card); border: 1px solid var(--line-strong); border-radius: 7px;
+  overflow: hidden;
+  transition: border-color .18s, box-shadow .18s, transform .18s;
 }
-.topic-card:hover { border-color: var(--accent); box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12); }
-.topic-card h2 { margin: 0 0 0.3rem; color: var(--accent); font-size: 1.1rem; }
-.topic-card p { margin: 0; font-size: 0.85rem; color: #777; }
+.topic-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(20,116,111,0.10);
+  transform: translateY(-2px);
+}
+
+.card-strip { flex: none; width: 52px; align-self: stretch; background: var(--c, var(--accent)); }
+.card-body { flex: 1; padding: 0.95rem 1.1rem; min-width: 0; }
+.card-code {
+  display: block; font-family: var(--mono);
+  font-size: 0.64rem; letter-spacing: 0.05em; color: var(--fg-faint); margin-bottom: 0.32rem;
+  transition: color .18s;
+}
+.topic-card:hover .card-code { color: var(--accent); }
+.card-body h2 { margin: 0 0 0.3rem; font-size: 0.98rem; font-weight: 500; color: var(--fg); letter-spacing: 0.02em; }
+.card-body p { margin: 0; font-size: 0.76rem; color: var(--fg-soft); line-height: 1.55; }
+
+/* ---- 子頁主內容：白色紙張浮在網格上 ---- */
+/* 只加白底樣式，保留各子頁自己的 max-width 與左右留白 */
+.pccs-main, .haishoku-main, .harmony-main, .munsell-main,
+.pccs-notation-main, .seasons-main, .quiz-main {
+  background: var(--card);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+/* 上下間距與頂部留白（不動左右 padding 與 max-width；首頁 main 不受影響） */
+body:not(.home) main {
+  margin-top: 1.25rem;
+  margin-bottom: 2.5rem;
+  padding-top: 1.6rem;
+}

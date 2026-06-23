@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PCCS 標示法 | JPCA Practice</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/pccs-notation.css" />
+</head>
+<body>
+  <header class="pccs-notation-header">
+    <h1>PCCS 標示法</h1>
+    <a href="./index.html" class="back-link">← 回到首頁</a>
+  </header>
+
+  <main class="pccs-notation-main">
+    <!-- 區塊 1：三属性表記說明 -->
+    <section class="pn-section">
+      <h2>PCCS 三屬性表記</h2>
+      <p class="section-desc">PCCS 以「色相・明度・彩度」三屬性描述顏色，寫作 <b>色相番号:色相記号 − 明度 − 彩度s</b>。</p>
+      <div class="notation-card">
+        <div class="notation-example">
+          <span class="seg seg-h">2:R</span>
+          <span class="seg-dash">−</span>
+          <span class="seg seg-v">4.5</span>
+          <span class="seg-dash">−</span>
+          <span class="seg seg-c">9s</span>
+        </div>
+        <ul class="notation-legend">
+          <li><span class="dot dot-h"></span><b>色相（Hue）</b>：色相番号 1–24 與色相記号（如 2:R、8:Y、16:gB、20:V）。偶數為基本 12 色相、奇數為中間色相。</li>
+          <li><span class="dot dot-v"></span><b>明度（Lightness）</b>：1.5（暗）→ 9.5（明），數字越大越亮。</li>
+          <li><span class="dot dot-c"></span><b>彩度（Saturation）</b>：1s（低）→ 9s（高），數字後加 <b>s</b>；9s 為純色（vivid）最鮮豔。</li>
+        </ul>
+        <p class="notation-neutral">無彩色（灰階）不寫色相與彩度，記作 <b>n−明度</b>，例如 <b>n−5.5</b>（n = neutral）。</p>
+      </div>
+    </section>
+
+    <!-- 區塊 2：三要素 -->
+    <section class="pn-section">
+      <h2>三要素拆解</h2>
+
+      <h3 class="pn-subtitle">① 色相番号 ＆ 色相記号（1–24）</h3>
+      <p class="section-desc">色相環順時針排列 24 色相（8:Y 在正上方）；環上數字為<b>色相番号</b>、環外字母為<b>色相記号</b>，兩者合寫即表記前段「色相番号:記号」。偶數為基本色相、奇數為相鄰兩色的中間色相。</p>
+      <div class="pn-wheel-wrap panel">
+        <svg id="pn-hue-wheel" viewBox="-170 -170 340 340" aria-label="PCCS 24 色相環（番号與記号）"></svg>
+      </div>
+      <div id="hue-grid" class="hue-grid panel"></div>
+
+      <h3 class="pn-subtitle">② 明度（1.5 暗 → 9.5 明）</h3>
+      <p class="section-desc">明度數字越大越亮，與 Munsell Value 同向。下列為無彩色明度階，有彩色明度判讀亦同。</p>
+      <div id="value-scale" class="scale-row panel"></div>
+
+      <h3 class="pn-subtitle">③ 彩度（2s 低 → 9s 高）</h3>
+      <p class="section-desc">彩度數字越大越鮮豔，9s 為純色。下列為同色相、同明度（青 16:gB／明度 4.0）下，彩度由高到低的變化。</p>
+      <div id="chroma-scale" class="scale-row panel"></div>
+    </section>
+
+    <!-- 區塊 3：判讀與記憶方法 -->
+    <section class="pn-section">
+      <h2>判讀與記憶方法</h2>
+      <ul class="memory-list">
+        <li><b>讀法順序</b>：先看<b>色相番号</b>定色相（紅黃綠藍紫的位置），再看<b>明度</b>定明暗，最後看<b>彩度s</b>定鮮濁。例：<code>2:R-4.5-9s</code> ＝ 紅、中明度、最鮮豔（純色）。</li>
+        <li><b>色相番号</b>：基本 4 色相為 R(2)・Y(8)・G(12)・B(18)，皆為偶數；奇數夾在兩偶數之間（如 9:gY 在 8:Y 與 10:YG 之間）。</li>
+        <li><b>彩度的 s</b>：s = Saturation。純色（vivid）一律 <b>9s</b>；加白／加黑／加灰使彩度下降，數字隨之變小（如 d 調約 5s、g/ltg/dkg 調約 2s）。</li>
+        <li><b>無彩色用 n</b>：白 ≈ <code>n-9.5</code>、黑 ≈ <code>n-1.5</code>、中灰 <code>n-5.5</code>；只標明度、不標色相與彩度。</li>
+        <li><b>對應色調記号</b>：三屬性可與色調記号互換，如 <code>2:R-4.5-9s</code> ＝ <code>v2</code>（vivid 調・色相2）。</li>
+      </ul>
+    </section>
+
+    <!-- 區塊 4：色卡對照 -->
+    <section class="pn-section">
+      <h2>色卡對照（三屬性表記）</h2>
+      <p class="section-desc">PCCS 新配色卡的三屬性表記（粗體），附色調記号與對應 Munsell 標記。色塊取自本 app 的 PCCS 顯示色。</p>
+
+      <h3 class="pn-subtitle">色相（黃み寄り／青み寄り）</h3>
+      <div id="ref-hue" class="panel"></div>
+
+      <h3 class="pn-subtitle">明度（有彩色）</h3>
+      <div id="ref-value" class="panel"></div>
+
+      <h3 class="pn-subtitle">無彩色</h3>
+      <div id="ref-neutral" class="panel"></div>
+
+      <h3 class="pn-subtitle">彩度（同色相，彩度由高到低）</h3>
+      <div id="ref-chroma" class="panel"></div>
+    </section>
+  </main>
+
+  <script src="./js/pccs-data.js"></script>
+  <script src="./js/munsell-data.js"></script>
+  <script src="./js/pccs-notation.js"></script>
+</body>
+</html>

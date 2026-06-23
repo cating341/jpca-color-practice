@@ -16,7 +16,7 @@
 .haishoku-main { max-width: 880px; margin: 0 auto; padding: 0 1.5rem 3rem; }
 
 .haishoku-overview {
-  background: #f5f7ff;
+  background: var(--accent-soft);
   border-left: 4px solid var(--accent);
   padding: 0.75rem 1rem;
 }
